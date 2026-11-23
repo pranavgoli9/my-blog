@@ -6,6 +6,8 @@ sections:
     books:
       - title: Expectations Investing
         author: Michael Mauboussin and Alfred Rappaport
+      - title: Meditations
+        author: Marcus Aurelius
   - label: Completed
     subtitle: Since 2024, roughly in order
     books:
@@ -58,8 +60,6 @@ sections:
         author: Long Equity
       - title: Zero to One
         author: Peter Thiel and Blake Masters
-      - title: Meditations
-        author: Marcus Aurelius
       - title: Chip War
         author: Chris Miller
       - title: Market Wizards Series
