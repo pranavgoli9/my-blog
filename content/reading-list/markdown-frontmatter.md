@@ -56,8 +56,8 @@ sections:
         author: Mary Shelley
       - title: Super/System
         author: Doyle Brunson and Mike Caro
-      - title: The Quality Growth Investor
-        author: Long Equity
+      - title: War and Peace
+        author: Leo Tolstoy
       - title: Zero to One
         author: Peter Thiel and Blake Masters
       - title: Chip War
@@ -68,6 +68,8 @@ sections:
         author: Mary Beard
       - title: The Gambler
         author: Fyodor Dostoevsky
+      - title: Why I Write
+        author: George Orwell
   - label: Other Readings
     subtitle: Other long-form writing I've found worth reading
     books:
