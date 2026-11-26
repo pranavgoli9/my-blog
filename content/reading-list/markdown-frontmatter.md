@@ -70,4 +70,5 @@ sections:
         author: Fyodor Dostoevsky
   - label: Other Readings
     subtitle: Other long-form writing I've found worth reading
+    books:
 ---
