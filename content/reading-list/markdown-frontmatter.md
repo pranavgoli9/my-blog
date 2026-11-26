@@ -69,5 +69,5 @@ sections:
       - title: The Gambler
         author: Fyodor Dostoevsky
   - label: Other Readings
-    subtitle: Writing outside of books I've found worth reading
+    subtitle: Other long-form writing I've found worth reading
 ---
