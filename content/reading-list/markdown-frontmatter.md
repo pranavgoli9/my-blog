@@ -71,6 +71,6 @@ sections:
   - label: Other Readings
     subtitle: Other long-form writing I've found worth reading
     books:
-      - title: Humanity's Last Machine: A Deep Dive on Humanoid Hardware
+      - title: "Humanity's Last Machine: A Deep Dive on Humanoid Hardware"
         author: Sourish Jasti, Zoey Tang, Intel Chen, and Vishnu Mano
 ---
