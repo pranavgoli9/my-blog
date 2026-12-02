@@ -2,7 +2,7 @@
 
 title: "Short Pitch on Rollins (NYSE: ROL)"
 
-date: "2026-12-2"
+date: "2026-12-02"
 
 ---
 
