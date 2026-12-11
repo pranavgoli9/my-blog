@@ -70,6 +70,9 @@ sections:
         author: Fyodor Dostoevsky
       - title: Why I Write
         author: George Orwell
+      - title: Several Short Sentences about Writing
+        author: Verlyn Klinkenborg
+
   - label: Other Readings
     subtitle: Other long-form writing I've found worth reading
     books:
