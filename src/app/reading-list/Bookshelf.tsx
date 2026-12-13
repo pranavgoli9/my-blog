@@ -27,6 +27,10 @@ const PALETTE = [
   "#9a3b4b" // claret
 ];
 
+const BOOK_H = 176;
+const SPINE_W = 34;
+const COVER_W = 116;
+
 function hash(str: string) {
   let h = 2166136261;
   for (let i = 0; i < str.length; i++) {
@@ -59,10 +63,17 @@ export default function Bookshelf({ books }: { books: ShelfBook[] }) {
   const [open, setOpen] = useState<number | null>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const bookRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const openedByHover = useRef(false);
 
-  // Keep the pulled-out book in view once it has finished widening.
+  const clearHover = () => {
+    if (hoverTimer.current) clearTimeout(hoverTimer.current);
+    hoverTimer.current = null;
+  };
+
+  // Keep a clicked-open book in view once it has finished widening.
   useEffect(() => {
-    if (open === null) return;
+    if (open === null || openedByHover.current) return;
     const t = setTimeout(() => {
       bookRefs.current[open]?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
     }, 260);
@@ -77,6 +88,7 @@ export default function Bookshelf({ books }: { books: ShelfBook[] }) {
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
     e.preventDefault();
+    openedByHover.current = false;
     const current = open ?? -1;
     const next =
       e.key === "ArrowRight" ? Math.min(books.length - 1, current + 1) : Math.max(0, current - 1);
@@ -94,15 +106,15 @@ export default function Bookshelf({ books }: { books: ShelfBook[] }) {
         ref={scrollerRef}
         onKeyDown={onKeyDown}
         role="group"
-        aria-label="Bookshelf of completed books. Click a spine to pull it out."
+        aria-label="Bookshelf of completed books. Select a spine to pull it out."
       >
         <div className="shelfRow">
           {books.map((book, i) => {
             const h = hash(book.title);
             const color = book.color ?? PALETTE[h % PALETTE.length];
-            const height = 150 + (h % 37); // 150–186px
-            const spine = 28 + ((h >> 8) % 13); // 28–40px
-            const coverW = Math.round(height * 0.68);
+            const height = BOOK_H;
+            const spine = SPINE_W;
+            const coverW = COVER_W;
             const isOpen = open === i;
             const style = {
               "--book-color": color,
@@ -124,7 +136,27 @@ export default function Bookshelf({ books }: { books: ShelfBook[] }) {
                 aria-pressed={isOpen}
                 aria-label={`${book.title} by ${book.author}`}
                 title={`${book.title} by ${book.author}`}
-                onClick={() => setOpen(isOpen ? null : i)}
+                onPointerEnter={(e) => {
+                  if (e.pointerType !== "mouse") return;
+                  clearHover();
+                  hoverTimer.current = setTimeout(() => {
+                    openedByHover.current = true;
+                    setOpen(i);
+                  }, 90);
+                }}
+                onPointerLeave={(e) => {
+                  if (e.pointerType !== "mouse") return;
+                  clearHover();
+                  if (openedByHover.current) {
+                    openedByHover.current = false;
+                    setOpen((cur) => (cur === i ? null : cur));
+                  }
+                }}
+                onClick={() => {
+                  if (openedByHover.current && isOpen) return; // already showing via hover
+                  openedByHover.current = false;
+                  setOpen(isOpen ? null : i);
+                }}
               >
                 <span className="bookBody" aria-hidden="true">
                   <span className="bookSpine">
@@ -132,15 +164,20 @@ export default function Bookshelf({ books }: { books: ShelfBook[] }) {
                     <span className="bookSpineAuthor">{lastName(book.author)}</span>
                   </span>
                   <span className="bookCover">
-                    {book.cover ? (
+                    <span className="bookCoverRule" />
+                    <span className="bookCoverTitle">{shortTitle(book.title)}</span>
+                    <span className="bookCoverAuthor">{book.author}</span>
+                    {book.cover && (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={book.cover} alt="" className="bookCoverImg" />
-                    ) : (
-                      <>
-                        <span className="bookCoverRule" />
-                        <span className="bookCoverTitle">{shortTitle(book.title)}</span>
-                        <span className="bookCoverAuthor">{book.author}</span>
-                      </>
+                      <img
+                        src={book.cover}
+                        alt=""
+                        className="bookCoverImg"
+                        loading="lazy"
+                        onError={(e) => {
+                          e.currentTarget.style.display = "none";
+                        }}
+                      />
                     )}
                   </span>
                 </span>
@@ -154,7 +191,7 @@ export default function Bookshelf({ books }: { books: ShelfBook[] }) {
       </button>
       <p className="shelfCaption" aria-live="polite">
         {open === null ? (
-          "Scroll the shelf and click a spine to pull a book out."
+          "Scroll the shelf and hover over (or tap) a spine to pull a book out."
         ) : (
           <>
             <strong>{books[open].title}</strong> by {books[open].author}
