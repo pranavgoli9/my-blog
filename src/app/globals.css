@@ -156,6 +156,10 @@ a:hover {
 .prose :where(h2, h3) {
   margin-top: 26px;
 }
+.post a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .post h2 {
   font-size: 1.2rem;
   font-weight: 600;
