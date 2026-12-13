@@ -9,6 +9,7 @@ type Book = {
   author: string;
   cover?: string;
   color?: string;
+  pages?: number;
 };
 type Section = {
   label: string;

@@ -11,7 +11,15 @@ export type ShelfBook = {
   color?: string;
   /** Cover width / height, so the pulled-out cover matches the real cover's shape. */
   aspect?: number;
+  /** Page count; thicker books get wider spines. */
+  pages?: number;
 };
+
+// Spine width from page count: ~26px for a short book up to 52px for a doorstop.
+function spineWidth(pages?: number) {
+  if (!pages) return 34;
+  return Math.round(Math.min(52, Math.max(26, 14 + 1.1 * Math.sqrt(pages))));
+}
 
 const BOOK_H = 176;
 
@@ -155,6 +163,7 @@ export default function Bookshelf({ books }: { books: ShelfBook[] }) {
             const isMain = copy === MID;
             const coverW = Math.round(BOOK_H * Math.min(0.8, Math.max(0.55, book.aspect ?? 0.66)));
             const style = {
+              "--spine-w": `${spineWidth(book.pages)}px`,
               "--cover-w": `${coverW}px`,
               "--book-color": color,
               "--book-ink": isLight(color) ? "#1f2937" : "#f8f5ee"
