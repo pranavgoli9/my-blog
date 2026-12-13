@@ -25,7 +25,7 @@ I learned this the hard way on my first 1210 midterm. Often, a proof/lemma makes
 
 ## 2. Writing concisely while maintaining rigor is difficult
 
-I’ve repeatedly discovered that attempting to codify your understanding of something in writing is often how you find out that you don’t fully understand it. Having to write something forces you to abandon hand-wavy explanations and commit to absolute statements. Often, you understand the intuition behind something, but do not truly understand how it works. Being concise, while not necessary, is equally difficult. On tests, it is easy to lose points by omitting a sentence that seemed obvious. It is just as easy to write superfluous information that has no bearing on the proof. “If I had more time, I would have written a shorter letter.” — Pascal
+I’ve repeatedly discovered that attempting to codify your understanding of something in writing is often how you find out that you don’t fully understand it. Having to write something forces you to abandon hand-wavy explanations and commit to absolute statements. Often, you understand the intuition behind something, but do not truly understand how it works. Being concise, while not necessary, is equally difficult. On tests, it is easy to lose points by omitting a sentence that seemed obvious. It is just as easy to write superfluous information that has no bearing on the proof. “I have made this longer than usual because I have not had time to make it shorter.” — Blaise Pascal
 
 ## 3. “Learning is not supposed to be fun”
 
