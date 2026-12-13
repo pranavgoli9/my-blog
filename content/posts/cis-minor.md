@@ -1,6 +1,6 @@
 ---
 
-title: "Reflections on Finishing My CIS Minor"
+title: "Reflections from the CIS Minor"
 
 date: "2026-12-13"
 
@@ -19,8 +19,8 @@ My biggest takeaways from 1600/1210 were threefold:
 I learned this the hard way on my first 1210 midterm. Often, a proof/lemma makes intuitive sense, but it is very difficult to rigorously explain the “why.” Understanding this requires starting from zero and building up from known (or previously proven) truths. Although the proofs for these foundational algorithms follow recognizable patterns, I was still caught off guard when starting the class. This required a lot of effort and practice to get used to, but allowed me to further appreciate the beauty of some truly fascinating topics from 1210. Some favorites:
 
 - **Dijkstra's Algorithm:** Finds shortest paths in a graph with nonnegative edge weights by repeatedly finalizing the unvisited vertex closest to the source and updating its neighbors' distances. The proof shows that, if every earlier pick was correct, any other path to the chosen vertex can't be shorter.
-- **Cut Property:** When trying to find a minimum spanning tree in a connected, uniquely edge-weighted graph, across any nonempty cut (S, V − S), the lightest edge across that cut belongs to every MST. The strength of that statement is fascinating.
-- **AVL Trees:** A binary search tree where every node's subtrees differ in height by at most 1, limiting the height to O(log n). Rebalancing rotates the lowest unbalanced node and its two taller descendants, which relinks a constant number of pointers, so maintenance is O(1).
+- **Cut Property:** When trying to find a minimum spanning tree in a connected, uniquely edge-weighted graph, across any nonempty cut (S, V − S), the lightest edge across that cut belongs to the MST. The strength of that statement is fascinating.
+- **AVL Trees:** A binary search tree where every node's subtrees differ in height by at most 1, limiting the height to O(log n). Rebalancing rotates the lowest unbalanced node and its two taller descendants, which relinks a constant number of pointers, so each rebalancing step is O(1).
 - **Quicksort:** An algorithm that sorts an array in place by picking a pivot, partitioning the other elements around it, and recursively sorting each side. Using Select to pick the median as the pivot guarantees O(n log n) time.
 
 ## 2. Writing concisely while maintaining rigor is difficult
@@ -29,7 +29,7 @@ I’ve repeatedly discovered that attempting to codify your understanding of som
 
 ## 3. “Learning is not supposed to be fun”
 
-It is safe to say that for the majority of 1210, I did not enjoy the process. My performance on the first midterm was the worst of my academic career (significantly below the mean), and it made me dread the rest of the class. When studying for the first midterm, I relied on Claude to explain concepts. For the second midterm and the final, I chose to read the course textbook and only deferred to Claude as a last resort. I found that the ease of learning with AI hampered my retention. Another way of looking at it: the friction of studying without AI is where I experienced the best, most confident understanding of the material. In both “experiments,” I studied for roughly the same amount of time and attended the same proportion of lectures, but experienced very different outcomes. I now believe that the struggle itself is where the learning happens.
+It is safe to say that for the majority of 1210, I did not enjoy the process. My performance on the first midterm was the worst of my academic career (significantly below the mean), and it made me dread the rest of the class. When studying for the first midterm, I relied on Claude to explain concepts. For the second midterm and the final, I chose to read the course textbook and only turned to Claude as a last resort. I found that the ease of learning with AI hampered my retention. Another way of looking at it: the friction of studying without AI is where I experienced the best, most confident understanding of the material. In both “experiments,” I studied for roughly the same amount of time and attended the same proportion of lectures, but experienced very different outcomes. I now believe that the struggle itself is where the learning happens.
 
 I find this very relevant to an [old tweet](https://x.com/karpathy/status/1756380066580455557) by OpenAI cofounder Andrej Karpathy:
 
