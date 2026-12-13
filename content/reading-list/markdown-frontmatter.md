@@ -6,47 +6,91 @@ sections:
     books:
       - title: Expectations Investing
         author: Michael Mauboussin and Alfred Rappaport
+        cover: /covers/expectations-investing.jpg
+        pages: 272
+      - title: Zero to One
+        author: Peter Thiel and Blake Masters
+        cover: /covers/zero-to-one.jpg
+        pages: 224
   - label: Completed
     subtitle: Since 2024, roughly in order
     books:
       - title: The Little Book of Common Sense Investing
         author: John Bogle
+        cover: /covers/little-book-common-sense-investing.jpg
+        pages: 304
       - title: How to Win Friends and Influence People
         author: Dale Carnegie
+        cover: /covers/how-to-win-friends.jpg
+        pages: 288
       - title: The Psychology of Money
         author: Morgan Housel
+        cover: /covers/the-psychology-of-money.jpg
+        pages: 252
       - title: Umami
         author: Laia Jufresa
+        cover: /covers/umami.jpg
+        pages: 240
       - title: One Up On Wall Street
         author: Peter Lynch
+        cover: /covers/one-up-on-wall-street.jpg
+        pages: 304
       - title: You Can Be a Stock Market Genius
         author: Joel Greenblatt
+        cover: /covers/you-can-be-a-stock-market-genius.jpg
+        pages: 304
       - title: 100 Baggers
         author: Christopher Mayer
+        cover: /covers/100-baggers.jpg
+        pages: 210
       - title: Common Stock and Uncommon Profits
         author: Philip Fisher
+        cover: /covers/common-stocks-uncommon-profits.jpg
+        pages: 292
       - title: The Fall
         author: Albert Camus
+        cover: /covers/the-fall.jpg
+        pages: 160
       - title: The Stranger
         author: Albert Camus
+        cover: /covers/the-stranger.jpg
+        pages: 144
       - title: The Little Book That Still Beats the Market
         author: Joel Greenblatt
+        cover: /covers/little-book-still-beats-market.jpg
+        pages: 208
       - title: The Count of Monte Cristo (Penguin Classics translation)
         author: Alexandre Dumas
+        cover: /covers/count-of-monte-cristo.jpg
+        pages: 1312
       - title: Competition Demystified
         author: Bruce Greenwald
+        cover: /covers/competition-demystified.jpg
+        pages: 416
       - title: "Investing: The Last Liberal Art"
         author: Robert Hagstrom
+        cover: /covers/investing-last-liberal-art.jpg
+        pages: 216
       - title: Quality Investing
         author: Lawrence Cunningham
+        cover: /covers/quality-investing.jpg
+        pages: 192
       - title: The Platform Delusion
         author: Jonathan Knee
+        cover: /covers/the-platform-delusion.jpg
+        pages: 384
       - title: The Myth of Sisyphus
         author: Albert Camus
+        cover: /covers/the-myth-of-sisyphus.jpg
+        pages: 212
       - title: The Art of Short Selling
         author: Kathryn Staley
+        cover: /covers/the-art-of-short-selling.jpg
+        pages: 304
       - title: Meditations
         author: Marcus Aurelius
+        cover: /covers/meditations.jpg
+        pages: 176
   - label: Want to Read
     subtitle: On my list
     books:
@@ -54,16 +98,10 @@ sections:
         author: J.D. Salinger
       - title: Frankenstein
         author: Mary Shelley
-      - title: Super/System
-        author: Doyle Brunson and Mike Caro
       - title: War and Peace
         author: Leo Tolstoy
-      - title: Zero to One
-        author: Peter Thiel and Blake Masters
       - title: Chip War
         author: Chris Miller
-      - title: Market Wizards Series
-        author: Jack Schwager
       - title: SPQR
         author: Mary Beard
       - title: The Gambler
@@ -72,9 +110,15 @@ sections:
         author: George Orwell
       - title: Several Short Sentences about Writing
         author: Verlyn Klinkenborg
+      - title: Atlas Shrugged
+        author: Ayn Rand
+      - title: "Endgame: Bobby Fischer's Remarkable Rise and Fall"
+        author: Frank Brady
+      - title: Superforecasting
+        author: Dan Gardner and Philip E. Tetlock
 
   - label: Other Readings
-    subtitle: Other long-form writing I've found worth reading
+    subtitle: Some essays and long-form writing I've enjoyed
     books:
       - title: "Humanity's Last Machine: A Deep Dive on Humanoid Hardware"
         author: Sourish Jasti, Zoey Tang, Intel Chen, and Vishnu Mano

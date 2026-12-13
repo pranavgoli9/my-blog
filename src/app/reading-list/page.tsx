@@ -1,10 +1,15 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import Bookshelf from "./Bookshelf";
+import { withCover } from "@/lib/covers";
 export const dynamic = "force-static";
 type Book = {
   title: string;
   author: string;
+  cover?: string;
+  color?: string;
+  pages?: number;
 };
 type Section = {
   label: string;
@@ -17,13 +22,17 @@ function getReadingList() {
   const { data } = matter(file);
   return data as { title: string; sections: Section[] };
 }
-export default function ReadingListPage() {
+export default async function ReadingListPage() {
   const { sections } = getReadingList();
+  const completed = sections.find((s) => s.label === "Completed");
+  const shelfBooks = completed
+    ? await Promise.all(completed.books.map(withCover))
+    : [];
   return (
     <>
       <header className="listHeader readingPageHeader">
         <h1>Reading List</h1>
-        <p className="bio"> What I've read, am reading, and will read.</p>
+        <p className="bio">Some books I've recently read, and the ones I currently plan on reading</p>
       </header>
       {sections.map((section) => (
         <section key={section.label} className="section">
@@ -31,6 +40,7 @@ export default function ReadingListPage() {
             {section.label} ({section.books.length})
           </h2>
           {section.subtitle && <p className="metaLine">{section.subtitle}</p>}
+          {section.label === "Completed" && <Bookshelf books={shelfBooks} />}
           <ul className="list">
             {section.books.map((book, i) => (
               <li key={`${book.title}-${i}`} className="listItem">
