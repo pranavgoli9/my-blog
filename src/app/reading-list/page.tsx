@@ -27,8 +27,6 @@ export default async function ReadingListPage() {
   const shelfBooks = completed
     ? await Promise.all(completed.books.map(withCover))
     : [];
-  const current = sections.find((s) => s.label === "Currently Reading");
-  const currentBooks = current ? await Promise.all(current.books.map(withCover)) : [];
   return (
     <>
       <header className="listHeader readingPageHeader">
@@ -41,25 +39,6 @@ export default async function ReadingListPage() {
             {section.label} ({section.books.length})
           </h2>
           {section.subtitle && <p className="metaLine">{section.subtitle}</p>}
-          {section.label === "Currently Reading" && (
-            <div className="coverRow">
-              {currentBooks.map((book, i) => (
-                <div
-                  key={`${book.title}-${i}`}
-                  className="coverCard"
-                  style={{ background: book.color ?? "#24364f" }}
-                  title={`${book.title} by ${book.author}`}
-                >
-                  <span className="coverCardTitle">{book.title}</span>
-                  <span className="coverCardAuthor">{book.author}</span>
-                  {book.cover && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={book.cover} alt={`Cover of ${book.title}`} className="bookCoverImg" />
-                  )}
-                </div>
-              ))}
-            </div>
-          )}
           {section.label === "Completed" && <Bookshelf books={shelfBooks} />}
           <ul className="list">
             {section.books.map((book, i) => (

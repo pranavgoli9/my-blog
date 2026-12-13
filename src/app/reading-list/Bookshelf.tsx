@@ -9,7 +9,11 @@ export type ShelfBook = {
   cover?: string;
   /** Spine colour, e.g. "#7a2e2e" (taken from the cover at build time, or set by hand). */
   color?: string;
+  /** Cover width / height, so the pulled-out cover matches the real cover's shape. */
+  aspect?: number;
 };
+
+const BOOK_H = 176;
 
 // Fallback colours for books without a cover colour.
 const PALETTE = ["#7a2e2e", "#2f4a3a", "#24364f", "#8a6a2f", "#4b3b5c", "#3d5a63", "#a2553a", "#1f2a2e", "#6b6f3a", "#c9b78f", "#5c3a2e", "#9a3b4b"];
@@ -58,11 +62,18 @@ export default function Bookshelf({ books }: { books: ShelfBook[] }) {
     return () => clearTimeout(t);
   }, [open]);
 
-  // Warm the cache for the cover images so a hover shows them instantly.
+  // Load and decode every cover up front (they're small), and keep the decoded
+  // images referenced so pulling a book out never waits on the image.
+  const decoded = useRef<HTMLImageElement[]>([]);
   useEffect(() => {
-    books.forEach((b) => {
-      if (b.cover) new Image().src = b.cover;
-    });
+    decoded.current = books
+      .filter((b) => b.cover)
+      .map((b) => {
+        const img = new Image();
+        img.src = b.cover!;
+        img.decode().catch(() => {});
+        return img;
+      });
   }, [books]);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const rowRef = useRef<HTMLDivElement>(null);
@@ -142,7 +153,9 @@ export default function Bookshelf({ books }: { books: ShelfBook[] }) {
             const isOpen = open === k;
             const is3d = isOpen || closing === k;
             const isMain = copy === MID;
+            const coverW = Math.round(BOOK_H * Math.min(0.8, Math.max(0.55, book.aspect ?? 0.66)));
             const style = {
+              "--cover-w": `${coverW}px`,
               "--book-color": color,
               "--book-ink": isLight(color) ? "#1f2937" : "#f8f5ee"
             } as CSSProperties;
@@ -169,25 +182,27 @@ export default function Bookshelf({ books }: { books: ShelfBook[] }) {
                   <span className="bookSpine">
                     <span className="bookSpineTitle">{shortTitle(book.title)}</span>
                   </span>
-                  {is3d && (
                   <span className="bookCover">
-                    <span className="bookCoverRule" />
-                    <span className="bookCoverTitle">{shortTitle(book.title)}</span>
-                    <span className="bookCoverAuthor">{book.author}</span>
+                    {!book.cover && (
+                      <>
+                        <span className="bookCoverRule" />
+                        <span className="bookCoverTitle">{shortTitle(book.title)}</span>
+                        <span className="bookCoverAuthor">{book.author}</span>
+                      </>
+                    )}
                     {book.cover && (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={book.cover}
                         alt=""
                         className="bookCoverImg"
-                        loading="lazy"
+                        decoding="sync"
                         onError={(e) => {
                           e.currentTarget.style.display = "none";
                         }}
                       />
                     )}
                   </span>
-                  )}
                 </span>
               </button>
             );

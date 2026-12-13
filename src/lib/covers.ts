@@ -105,14 +105,28 @@ export async function dominantColor(image: Buffer): Promise<string | undefined> 
   }
 }
 
+async function aspectRatio(image: Buffer): Promise<number | undefined> {
+  try {
+    const sharp = (await import("sharp")).default;
+    const { width, height } = await sharp(image).metadata();
+    return width && height ? width / height : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export async function withCover<T extends { title: string; author: string; cover?: string; color?: string }>(
   book: T
-): Promise<T> {
+): Promise<T & { aspect?: number }> {
   const cover = book.cover ?? (await findCoverUrl(book.title, book.author));
   let color = book.color;
-  if (!color && cover) {
+  let aspect: number | undefined;
+  if (cover) {
     const img = await loadImage(cover);
-    if (img) color = await dominantColor(img);
+    if (img) {
+      if (!color) color = await dominantColor(img);
+      aspect = await aspectRatio(img);
+    }
   }
-  return { ...book, cover, color };
+  return { ...book, cover, color, aspect };
 }
