@@ -159,6 +159,11 @@ a:hover {
 .prose p {
   margin: 12px 0;
 }
+.prose a:hover {
+  color: #2563eb;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .prose blockquote {
   margin: 16px 0;
   padding: 2px 0 2px 16px;
