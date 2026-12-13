@@ -15,10 +15,10 @@ export type ShelfBook = {
   pages?: number;
 };
 
-// Spine width from page count: ~26px for a short book up to 52px for a doorstop.
+// Spine width from page count: linear, 16px + 0.065px per page, clamped to 24–64px.
 function spineWidth(pages?: number) {
   if (!pages) return 34;
-  return Math.round(Math.min(52, Math.max(26, 14 + 1.1 * Math.sqrt(pages))));
+  return Math.round(Math.min(64, Math.max(24, 16 + 0.065 * pages)));
 }
 
 const BOOK_H = 176;
