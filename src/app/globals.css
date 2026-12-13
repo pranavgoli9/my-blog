@@ -17,7 +17,7 @@ body {
   margin: 0;
 }
 body {
-  font-family: inherit;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
   background: var(--bg);
   color: var(--text);
   line-height: 1.65;
@@ -340,6 +340,7 @@ main.container {
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
 }
 .bookSpineTitle {
+  font-family: var(--font-spine), ui-sans-serif, system-ui, sans-serif;
   writing-mode: vertical-rl;
   font-size: 11px;
   font-weight: 600;

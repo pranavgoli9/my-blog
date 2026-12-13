@@ -3,11 +3,12 @@ import Link from "next/link";
 import { IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 
+// Used only for book spine titles on the reading-list shelf.
 const plexSans = IBM_Plex_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  display: "swap"
+  weight: ["600"],
+  display: "swap",
+  variable: "--font-spine"
 });
 
 export const metadata: Metadata = {
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={plexSans.className}>
+    <html lang="en" className={plexSans.variable}>
       <body>
         <header className="siteHeader">
           <div className="container headerInner">
