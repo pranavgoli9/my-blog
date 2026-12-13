@@ -7,7 +7,7 @@ sections:
       - title: Expectations Investing
         author: Michael Mauboussin and Alfred Rappaport
         cover: /covers/expectations-investing.jpg
-        pages: 288
+        pages: 272
       - title: Zero to One
         author: Peter Thiel and Blake Masters
         cover: /covers/zero-to-one.jpg
@@ -26,7 +26,7 @@ sections:
       - title: The Psychology of Money
         author: Morgan Housel
         cover: /covers/the-psychology-of-money.jpg
-        pages: 256
+        pages: 252
       - title: Umami
         author: Laia Jufresa
         cover: /covers/umami.jpg
@@ -46,15 +46,15 @@ sections:
       - title: Common Stock and Uncommon Profits
         author: Philip Fisher
         cover: /covers/common-stocks-uncommon-profits.jpg
-        pages: 320
+        pages: 292
       - title: The Fall
         author: Albert Camus
         cover: /covers/the-fall.jpg
-        pages: 147
+        pages: 160
       - title: The Stranger
         author: Albert Camus
         cover: /covers/the-stranger.jpg
-        pages: 123
+        pages: 144
       - title: The Little Book That Still Beats the Market
         author: Joel Greenblatt
         cover: /covers/little-book-still-beats-market.jpg
@@ -62,15 +62,15 @@ sections:
       - title: The Count of Monte Cristo (Penguin Classics translation)
         author: Alexandre Dumas
         cover: /covers/count-of-monte-cristo.jpg
-        pages: 1276
+        pages: 1312
       - title: Competition Demystified
         author: Bruce Greenwald
         cover: /covers/competition-demystified.jpg
-        pages: 400
+        pages: 416
       - title: "Investing: The Last Liberal Art"
         author: Robert Hagstrom
         cover: /covers/investing-last-liberal-art.jpg
-        pages: 272
+        pages: 216
       - title: Quality Investing
         author: Lawrence Cunningham
         cover: /covers/quality-investing.jpg
@@ -78,7 +78,7 @@ sections:
       - title: The Platform Delusion
         author: Jonathan Knee
         cover: /covers/the-platform-delusion.jpg
-        pages: 336
+        pages: 384
       - title: The Myth of Sisyphus
         author: Albert Camus
         cover: /covers/the-myth-of-sisyphus.jpg
@@ -90,7 +90,7 @@ sections:
       - title: Meditations
         author: Marcus Aurelius
         cover: /covers/meditations.jpg
-        pages: 128
+        pages: 176
   - label: Want to Read
     subtitle: On my list
     books:
