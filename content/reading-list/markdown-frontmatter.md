@@ -6,8 +6,6 @@ sections:
     books:
       - title: Expectations Investing
         author: Michael Mauboussin and Alfred Rappaport
-      - title: Meditations
-        author: Marcus Aurelius
   - label: Completed
     subtitle: Since 2024, roughly in order
     books:
@@ -47,6 +45,8 @@ sections:
         author: Albert Camus
       - title: The Art of Short Selling
         author: Kathryn Staley
+      - title: Meditations
+        author: Marcus Aurelius
   - label: Want to Read
     subtitle: On my list
     books:
