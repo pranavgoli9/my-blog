@@ -76,7 +76,7 @@ sections:
         author: Dan Gardner and Philip E. Tetlock
 
   - label: Other Readings
-    subtitle: Other long-form writing I've found worth reading
+    subtitle: Some essays and long-form writing I've enjoyed
     books:
       - title: "Humanity's Last Machine: A Deep Dive on Humanoid Hardware"
         author: Sourish Jasti, Zoey Tang, Intel Chen, and Vishnu Mano

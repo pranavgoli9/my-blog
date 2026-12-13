@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import Bookshelf from "./Bookshelf";
-import { findCoverUrl } from "@/lib/covers";
+import { withCover } from "@/lib/covers";
 export const dynamic = "force-static";
 type Book = {
   title: string;
@@ -25,15 +25,13 @@ export default async function ReadingListPage() {
   const { sections } = getReadingList();
   const completed = sections.find((s) => s.label === "Completed");
   const shelfBooks = completed
-    ? await Promise.all(
-        completed.books.map(async (b) => ({ ...b, cover: b.cover ?? (await findCoverUrl(b.title, b.author)) }))
-      )
+    ? await Promise.all(completed.books.map(withCover))
     : [];
   return (
     <>
       <header className="listHeader readingPageHeader">
         <h1>Reading List</h1>
-        <p className="bio"> What I've read, am reading, and will read.</p>
+        <p className="bio">Some books I've recently read, and the ones I currently plan on reading</p>
       </header>
       {sections.map((section) => (
         <section key={section.label} className="section">
