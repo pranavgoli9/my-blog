@@ -13,7 +13,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   try {
     const post = await getFullItem("posts", slug);
     return (
-      <article className="prose">
+      <article className="prose post">
         <h1>{post.title}</h1>
         {post.date ? <p className="date">{post.date}</p> : null}
         <div dangerouslySetInnerHTML={{ __html: post.contentHtml }} />
