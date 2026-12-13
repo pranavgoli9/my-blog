@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Benne } from "next/font/google";
 import "./globals.css";
+
+const benne = Benne({ weight: "400", subsets: ["latin"], display: "swap", variable: "--font-benne" });
 
 export const metadata: Metadata = {
   title: "Pranav Goli",
@@ -9,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={benne.variable}>
       <body>
         <header className="siteHeader">
           <div className="container headerInner">
