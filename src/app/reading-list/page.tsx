@@ -1,10 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import Bookshelf from "./Bookshelf";
 export const dynamic = "force-static";
 type Book = {
   title: string;
   author: string;
+  cover?: string;
+  color?: string;
 };
 type Section = {
   label: string;
@@ -31,6 +34,7 @@ export default function ReadingListPage() {
             {section.label} ({section.books.length})
           </h2>
           {section.subtitle && <p className="metaLine">{section.subtitle}</p>}
+          {section.label === "Completed" && <Bookshelf books={section.books} />}
           <ul className="list">
             {section.books.map((book, i) => (
               <li key={`${book.title}-${i}`} className="listItem">
