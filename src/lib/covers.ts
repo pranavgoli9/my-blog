@@ -51,12 +51,55 @@ async function loadImage(src: string): Promise<Buffer | undefined> {
   }
 }
 
+const toHex = (r: number, g: number, b: number) =>
+  "#" + [r, g, b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
+
+/**
+ * The cover's "main" colour for the spine. If a fair share of the cover is
+ * actually coloured (not white/black/grey), use the most common hue among those
+ * pixels, so a red cover with white text gives red. Otherwise (black-and-white
+ * covers) use the plain dominant colour.
+ */
 export async function dominantColor(image: Buffer): Promise<string | undefined> {
   try {
     const sharp = (await import("sharp")).default;
+    const { data } = await sharp(image)
+      .flatten({ background: "#ffffff" })
+      .resize(64, 64, { fit: "fill" })
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+
+    const buckets = new Map<string, { n: number; r: number; g: number; b: number }>();
+    let colourful = 0;
+    const total = data.length / 3;
+    for (let i = 0; i < data.length; i += 3) {
+      const r = data[i] / 255;
+      const g = data[i + 1] / 255;
+      const b = data[i + 2] / 255;
+      const max = Math.max(r, g, b);
+      const min = Math.min(r, g, b);
+      const l = (max + min) / 2;
+      const d = max - min;
+      const sat = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+      if (sat < 0.3 || l < 0.12 || l > 0.9) continue;
+      colourful++;
+      let h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+      h = (h * 60 + 360) % 360;
+      const key = `${Math.floor(h / 20)}-${Math.floor(l * 4)}`;
+      const e = buckets.get(key) ?? { n: 0, r: 0, g: 0, b: 0 };
+      e.n++;
+      e.r += data[i];
+      e.g += data[i + 1];
+      e.b += data[i + 2];
+      buckets.set(key, e);
+    }
+
+    if (colourful / total >= 0.2) {
+      const best = [...buckets.values()].sort((x, y) => y.n - x.n)[0];
+      return toHex(best.r / best.n, best.g / best.n, best.b / best.n);
+    }
     const { dominant } = await sharp(image).stats();
-    const hex = (v: number) => Math.round(v).toString(16).padStart(2, "0");
-    return `#${hex(dominant.r)}${hex(dominant.g)}${hex(dominant.b)}`;
+    return toHex(dominant.r, dominant.g, dominant.b);
   } catch {
     return undefined;
   }

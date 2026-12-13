@@ -11,42 +11,61 @@ sections:
     books:
       - title: The Little Book of Common Sense Investing
         author: John Bogle
+        cover: /covers/little-book-common-sense-investing.jpg
       - title: How to Win Friends and Influence People
         author: Dale Carnegie
+        cover: /covers/how-to-win-friends.jpg
       - title: The Psychology of Money
         author: Morgan Housel
+        cover: /covers/the-psychology-of-money.jpg
       - title: Umami
         author: Laia Jufresa
+        cover: /covers/umami.jpg
       - title: One Up On Wall Street
         author: Peter Lynch
+        cover: /covers/one-up-on-wall-street.jpg
       - title: You Can Be a Stock Market Genius
         author: Joel Greenblatt
+        cover: /covers/you-can-be-a-stock-market-genius.jpg
       - title: 100 Baggers
         author: Christopher Mayer
+        cover: /covers/100-baggers.jpg
       - title: Common Stock and Uncommon Profits
         author: Philip Fisher
+        cover: /covers/common-stocks-uncommon-profits.jpg
       - title: The Fall
         author: Albert Camus
+        cover: /covers/the-fall.jpg
       - title: The Stranger
         author: Albert Camus
+        cover: /covers/the-stranger.jpg
       - title: The Little Book That Still Beats the Market
         author: Joel Greenblatt
+        cover: /covers/little-book-still-beats-market.jpg
       - title: The Count of Monte Cristo (Penguin Classics translation)
         author: Alexandre Dumas
+        cover: /covers/count-of-monte-cristo.jpg
       - title: Competition Demystified
         author: Bruce Greenwald
+        cover: /covers/competition-demystified.jpg
       - title: "Investing: The Last Liberal Art"
         author: Robert Hagstrom
+        cover: /covers/investing-last-liberal-art.jpg
       - title: Quality Investing
         author: Lawrence Cunningham
+        cover: /covers/quality-investing.jpg
       - title: The Platform Delusion
         author: Jonathan Knee
+        cover: /covers/the-platform-delusion.jpg
       - title: The Myth of Sisyphus
         author: Albert Camus
+        cover: /covers/the-myth-of-sisyphus.jpg
       - title: The Art of Short Selling
         author: Kathryn Staley
+        cover: /covers/the-art-of-short-selling.jpg
       - title: Meditations
         author: Marcus Aurelius
+        cover: /covers/meditations.jpg
   - label: Want to Read
     subtitle: On my list
     books:
