@@ -6,6 +6,7 @@ sections:
     books:
       - title: Expectations Investing
         author: Michael Mauboussin and Alfred Rappaport
+        cover: /covers/expectations-investing.jpg
   - label: Completed
     subtitle: Since 2024, roughly in order
     books:

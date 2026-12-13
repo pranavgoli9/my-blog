@@ -268,8 +268,25 @@ main.container {
   overflow-y: hidden;
   scrollbar-width: none;
   padding: 22px 0 6px;
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%);
+}
+/* Edge fades as overlays (a mask on the scroller would repaint on every scroll frame) */
+.shelf::before,
+.shelf::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 32px;
+  z-index: 3;
+  pointer-events: none;
+}
+.shelf::before {
+  left: 0;
+  background: linear-gradient(to right, var(--bg), rgba(255, 255, 255, 0));
+}
+.shelf::after {
+  right: 0;
+  background: linear-gradient(to left, var(--bg), rgba(255, 255, 255, 0));
 }
 .shelfScroller::-webkit-scrollbar {
   display: none;
@@ -311,9 +328,11 @@ main.container {
   inset: 0 auto 0 0;
   width: var(--spine-w);
   pointer-events: none;
-  transform-style: preserve-3d;
   transform-origin: var(--spine-w) 50%;
   transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.book.is3d .bookBody {
+  transform-style: preserve-3d;
 }
 .book.isOpen .bookBody {
   transform: perspective(900px) translateX(calc(-0.5 * (var(--spine-w) + var(--cover-w)))) rotateY(-90deg);
@@ -323,11 +342,14 @@ main.container {
   position: absolute;
   top: 0;
   height: 100%;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
   background: var(--book-color);
   color: var(--book-ink);
   overflow: hidden;
+}
+.book.is3d .bookSpine,
+.book.is3d .bookCover {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 .bookSpine {
   left: 0;

@@ -45,6 +45,25 @@ function shortTitle(title: string) {
 export default function Bookshelf({ books }: { books: ShelfBook[] }) {
   const n = books.length;
   const [open, setOpen] = useState<number | null>(null); // index into the repeated list
+  // A book that was just put back keeps its 3D faces until it has finished closing;
+  // every other book renders as a flat spine, which keeps scrolling cheap.
+  const [closing, setClosing] = useState<number | null>(null);
+  const prevOpen = useRef<number | null>(null);
+  useEffect(() => {
+    const prev = prevOpen.current;
+    prevOpen.current = open;
+    if (prev === null || prev === open) return;
+    setClosing(prev);
+    const t = setTimeout(() => setClosing((c) => (c === prev ? null : c)), 450);
+    return () => clearTimeout(t);
+  }, [open]);
+
+  // Warm the cache for the cover images so a hover shows them instantly.
+  useEffect(() => {
+    books.forEach((b) => {
+      if (b.cover) new Image().src = b.cover;
+    });
+  }, [books]);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const rowRef = useRef<HTMLDivElement>(null);
   const enterTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -69,6 +88,8 @@ export default function Bookshelf({ books }: { books: ShelfBook[] }) {
       const shift = Math.round(offset / w);
       el.scrollLeft -= shift * w;
       setOpen((cur) => (cur === null ? cur : cur - shift * n));
+      prevOpen.current = prevOpen.current === null ? null : prevOpen.current - shift * n;
+      setClosing(null);
     }
   }, [n]);
 
@@ -119,6 +140,7 @@ export default function Bookshelf({ books }: { books: ShelfBook[] }) {
           {items.map(({ k, book, copy }) => {
             const color = book.color ?? PALETTE[hash(book.title) % PALETTE.length];
             const isOpen = open === k;
+            const is3d = isOpen || closing === k;
             const isMain = copy === MID;
             const style = {
               "--book-color": color,
@@ -129,7 +151,7 @@ export default function Bookshelf({ books }: { books: ShelfBook[] }) {
               <button
                 key={k}
                 type="button"
-                className={`book${isOpen ? " isOpen" : ""}`}
+                className={`book${isOpen ? " isOpen" : ""}${is3d ? " is3d" : ""}`}
                 style={style}
                 tabIndex={isMain ? 0 : -1}
                 aria-hidden={isMain ? undefined : true}
@@ -147,6 +169,7 @@ export default function Bookshelf({ books }: { books: ShelfBook[] }) {
                   <span className="bookSpine">
                     <span className="bookSpineTitle">{shortTitle(book.title)}</span>
                   </span>
+                  {is3d && (
                   <span className="bookCover">
                     <span className="bookCoverRule" />
                     <span className="bookCoverTitle">{shortTitle(book.title)}</span>
@@ -164,6 +187,7 @@ export default function Bookshelf({ books }: { books: ShelfBook[] }) {
                       />
                     )}
                   </span>
+                  )}
                 </span>
               </button>
             );
