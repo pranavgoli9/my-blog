@@ -73,7 +73,7 @@ sections:
       - title: "Endgame: Bobby Fischer's Remarkable Rise and Fall"
         author: Frank Brady
       - title: Superforecasting
-        author: Philip E. Tetlock and Dan Gardner
+        author: Dan Gardner and Philip E. Tetlock
 
   - label: Other Readings
     subtitle: Other long-form writing I've found worth reading
