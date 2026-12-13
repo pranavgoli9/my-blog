@@ -7,6 +7,9 @@ sections:
       - title: Expectations Investing
         author: Michael Mauboussin and Alfred Rappaport
         cover: /covers/expectations-investing.jpg
+      - title: Zero to One
+        author: Peter Thiel and Blake Masters
+        cover: /covers/zero-to-one.jpg
   - label: Completed
     subtitle: Since 2024, roughly in order
     books:
@@ -76,8 +79,6 @@ sections:
         author: Mary Shelley
       - title: War and Peace
         author: Leo Tolstoy
-      - title: Zero to One
-        author: Peter Thiel and Blake Masters
       - title: Chip War
         author: Chris Miller
       - title: SPQR
