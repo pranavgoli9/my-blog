@@ -6,7 +6,7 @@ date: "2026-12-13"
 
 ---
 
-I recently finished my Computer Information Sciences (CIS) minor at Penn. I major in Economics and have no aspirations in SWE. Regardless, I decided to pursue the minor because (1) I decided against studying abroad and needed to fill the time, (2) I wanted to take a truly challenging class and felt that I had not yet done so, and (3) I enjoy solving problems that require a lot of thinking but not much algebraic computation. Completing the minor took me three semesters. I took CIS 1200 (Intro to Programming), CIS 1600 (Discrete Math), CIS 1210 (Data Structures & Algorithms), CIS 2210 (Intro to Artificial Intelligence), and CIS 5450 (Big Data Analytics).
+I recently finished my Computer & Information Science (CIS) minor at Penn. I major in Economics and have no aspirations in SWE. Regardless, I decided to pursue the minor because (1) I decided against studying abroad and needed to fill the time, (2) I wanted to take a truly challenging class and felt that I had not yet done so, and (3) I enjoy solving problems that require a lot of thinking but not much algebraic computation. Completing the minor took me three semesters. I took CIS 1200 (Intro to Programming), CIS 1600 (Discrete Math), CIS 1210 (Data Structures & Algorithms), CIS 2210 (Intro to Artificial Intelligence), and CIS 5450 (Big Data Analytics).
 
 To caveat, the minor is in no way comprehensive and is very much an introduction to computer science; I do not consider myself proficient or well-versed by any means. In many realms, I now realize I know less than I thought.
 
