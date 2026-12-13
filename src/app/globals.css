@@ -274,7 +274,8 @@ main.container {
 .shelf::after {
   content: "";
   position: absolute;
-  top: 0;
+  /* start below the headroom so the fade never covers the subtitle above */
+  top: 22px;
   bottom: 0;
   width: 32px;
   z-index: 3;
