@@ -159,6 +159,12 @@ a:hover {
 .prose p {
   margin: 12px 0;
 }
+.prose blockquote {
+  margin: 16px 0;
+  padding: 2px 0 2px 16px;
+  border-left: 3px solid var(--rule);
+  color: var(--muted);
+}
 .prose code {
   background: #f1f5f9;
   border: 1px solid #e2e8f0;
