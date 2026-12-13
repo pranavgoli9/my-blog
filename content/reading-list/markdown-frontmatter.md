@@ -54,16 +54,12 @@ sections:
         author: J.D. Salinger
       - title: Frankenstein
         author: Mary Shelley
-      - title: Super/System
-        author: Doyle Brunson and Mike Caro
       - title: War and Peace
         author: Leo Tolstoy
       - title: Zero to One
         author: Peter Thiel and Blake Masters
       - title: Chip War
         author: Chris Miller
-      - title: Market Wizards Series
-        author: Jack Schwager
       - title: SPQR
         author: Mary Beard
       - title: The Gambler
@@ -72,6 +68,12 @@ sections:
         author: George Orwell
       - title: Several Short Sentences about Writing
         author: Verlyn Klinkenborg
+      - title: Atlas Shrugged
+        author: Ayn Rand
+      - title: "Endgame: Bobby Fischer's Remarkable Rise and Fall"
+        author: Frank Brady
+      - title: Superforecasting
+        author: Philip E. Tetlock and Dan Gardner
 
   - label: Other Readings
     subtitle: Other long-form writing I've found worth reading
