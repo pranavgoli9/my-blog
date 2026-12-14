@@ -88,6 +88,9 @@ export default function Bookshelf({ books }: { books: ShelfBook[] }) {
   const enterTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const leaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const idleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Pointer type of the last press. iOS Safari reports taps' click events as
+  // pointerType "mouse", so we can't trust the click event itself.
+  const lastPointer = useRef<string>("");
 
   const copyWidth = () => (rowRef.current ? rowRef.current.scrollWidth / COPIES : 0);
 
@@ -116,6 +119,19 @@ export default function Bookshelf({ books }: { books: ShelfBook[] }) {
     if (idleTimer.current) clearTimeout(idleTimer.current);
     idleTimer.current = setTimeout(recenter, 140);
   };
+
+  // Tapping anywhere outside the open book puts it back.
+  useEffect(() => {
+    if (open === null) return;
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") return;
+      const target = e.target as Element | null;
+      if (target?.closest(".book.isOpen")) return;
+      setOpen(null);
+    };
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, [open]);
 
   useEffect(
     () => () => {
@@ -179,11 +195,14 @@ export default function Bookshelf({ books }: { books: ShelfBook[] }) {
                 aria-hidden={isMain ? undefined : true}
                 aria-pressed={isOpen}
                 aria-label={`${book.title} by ${book.author}`}
+                onPointerDown={(e) => {
+                  lastPointer.current = e.pointerType;
+                }}
                 onPointerEnter={(e) => e.pointerType === "mouse" && hoverIn(k)}
                 onPointerLeave={(e) => e.pointerType === "mouse" && hoverOut()}
                 onClick={(e) => {
                   // Mouse users already get it on hover; taps and keyboard toggle.
-                  if (e.detail > 0 && (e.nativeEvent as PointerEvent).pointerType === "mouse") return;
+                  if (e.detail > 0 && lastPointer.current === "mouse") return;
                   setOpen(isOpen ? null : k);
                 }}
               >
