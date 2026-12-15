@@ -12,10 +12,6 @@ sections:
         author: Peter Thiel and Blake Masters
         cover: /covers/zero-to-one.jpg
         pages: 224
-      - title: The Catcher in the Rye
-        author: J.D. Salinger
-        cover: /covers/the-catcher-in-the-rye.jpg
-        pages: 230
   - label: Completed
     subtitle: Since 2024, roughly in order
     books:
@@ -95,6 +91,10 @@ sections:
         author: Marcus Aurelius
         cover: /covers/meditations.jpg
         pages: 176
+      - title: The Catcher in the Rye
+        author: J.D. Salinger
+        cover: /covers/the-catcher-in-the-rye.jpg
+        pages: 230
   - label: Want to Read
     subtitle: On my list
     books:
