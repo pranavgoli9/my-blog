@@ -15,7 +15,7 @@ sections:
       - title: The Catcher in the Rye
         author: J.D. Salinger
         cover: /covers/the-catcher-in-the-rye.jpg
-        pages: 277
+        pages: 230
   - label: Completed
     subtitle: Since 2024, roughly in order
     books:
