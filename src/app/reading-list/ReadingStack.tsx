@@ -50,7 +50,7 @@ export default function ReadingStack({ books }: { books: ShelfBook[] }) {
   });
   const stackH = thick.reduce((a, b) => a + b, 0);
 
-  // Animate every change of position (FLIP): falls get gravity and a small bounce,
+  // Animate every change of position (FLIP): falls accelerate like gravity,
   // rises ease up, the pulled book slides off to the right.
   useLayoutEffect(() => {
     const prev = prevLayout.current;
@@ -80,20 +80,14 @@ export default function ReadingStack({ books }: { books: ShelfBook[] }) {
         el.animate([fromFrame, { transform: to }], { duration: 360, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" });
         return;
       }
-      // Fall: accelerate down, land with a little tilt, settle.
-      const tilt = (hash(books[i].title) % 2 ? 1 : -1) * 1.6;
-      const at = (dy: number, r: number) => to.replace(/translate\(([^,]+), ([^)]+)\)/, (_m, x, y) => `translate(${x}, calc(${y} - ${dy}px))`) + ` rotate(${r}deg)`;
+      // Fall: accelerate down and land, no bounce.
       const order = i - (open ?? 0);
-      el.animate(
-        [
-          { ...fromFrame, easing: "cubic-bezier(0.55, 0, 0.9, 0.5)" },
-          { transform: at(0, tilt), offset: 0.5, easing: "cubic-bezier(0.2, 0.6, 0.4, 1)" },
-          { transform: at(3, -tilt * 0.5), offset: 0.68, easing: "cubic-bezier(0.5, 0, 0.6, 1)" },
-          { transform: at(0, tilt * 0.2), offset: 0.84 },
-          { transform: at(0, 0) }
-        ],
-        { duration: 620, delay: 150 + order * 35, fill: "backwards" }
-      );
+      el.animate([fromFrame, { transform: to }], {
+        duration: 380,
+        delay: 150 + order * 35,
+        easing: "cubic-bezier(0.55, 0, 0.85, 0.35)",
+        fill: "backwards"
+      });
     });
   });
 
