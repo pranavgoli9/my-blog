@@ -43,9 +43,19 @@ export default function ReadingStack({ books }: { books: ShelfBook[] }) {
 
   const thick = books.map((b) => Math.round(spineWidth(b.pages) * scale));
   // Each book's height above the shelf: the books below it, minus the one pulled out.
+  // Pile order, bottom to top. A book that's put back goes on top of the pile.
+  const [order, setOrder] = useState(() => books.map((_, i) => i));
+  useEffect(() => setOrder(books.map((_, i) => i)), [n]); // eslint-disable-line react-hooks/exhaustive-deps
+  const openRef = useRef(open);
+  openRef.current = open;
+  const level = books.map((_, i) => order.indexOf(i));
+  // Each book's height above the shelf: the books below it, minus the one pulled out.
   const ys = books.map((_, i) => {
     let y = 0;
-    for (let j = 0; j < i; j++) if (j !== open || i === open) y += thick[j];
+    for (let p = 0; p < level[i]; p++) {
+      const j = order[p];
+      if (j !== open) y += thick[j];
+    }
     return y;
   });
   const stackH = thick.reduce((a, b) => a + b, 0);
@@ -68,7 +78,19 @@ export default function ReadingStack({ books }: { books: ShelfBook[] }) {
       el.getAnimations().forEach((a) => a.cancel());
       const fromFrame = { transform: from === "none" ? "" : from, opacity: getComputedStyle(el).opacity };
 
-      if (isOut || wasOut) {
+      if (wasOut && !isOut) {
+        // Put back: dropped onto the top of the pile.
+        el.animate(
+          [
+            { transform: to.replace(/translate\(([^,]+), ([^)]+)\)/, (_m, x, y) => `translate(${x}, calc(${y} - 60px))`), opacity: 0 },
+            { opacity: 1, offset: 0.35 },
+            { transform: to, opacity: 1 }
+          ],
+          { duration: 400, delay: 120, easing: "cubic-bezier(0.55, 0, 0.85, 0.35)", fill: "backwards" }
+        );
+        return;
+      }
+      if (isOut) {
         el.animate([fromFrame, { transform: to, opacity: isOut ? 0 : 1 }], {
           duration: isOut ? 300 : 380,
           easing: isOut ? "cubic-bezier(0.4, 0, 1, 1)" : "cubic-bezier(0.2, 0.7, 0.2, 1)"
@@ -81,10 +103,10 @@ export default function ReadingStack({ books }: { books: ShelfBook[] }) {
         return;
       }
       // Fall: accelerate down and land, no bounce.
-      const order = i - (open ?? 0);
+      const stagger = Math.max(0, level[i] - (open === null ? 0 : level[open]));
       el.animate([fromFrame, { transform: to }], {
         duration: 380,
-        delay: 150 + order * 35,
+        delay: 150 + stagger * 35,
         easing: "cubic-bezier(0.55, 0, 0.85, 0.35)",
         fill: "backwards"
       });
@@ -128,6 +150,8 @@ export default function ReadingStack({ books }: { books: ShelfBook[] }) {
   );
 
   const pull = (i: number | null, at?: { x: number; y: number }) => {
+    const prev = openRef.current;
+    if (prev !== null && prev !== i) setOrder((o) => [...o.filter((j) => j !== prev), prev]);
     setOpen(i);
     armed.current = false;
     armedAt.current = at ?? null;
@@ -190,7 +214,7 @@ export default function ReadingStack({ books }: { books: ShelfBook[] }) {
                   "--book-ink": isLight(color) ? "#1f2937" : "#f8f5ee",
                   width: `${length}px`,
                   height: `${thick[i]}px`,
-                  zIndex: i + 1,
+                  zIndex: level[i] + 1,
                   opacity: isOut ? 0 : 1,
                   transform: `translate(${isOut ? 70 : 0}px, ${-ys[i]}px)`
                 } as CSSProperties
