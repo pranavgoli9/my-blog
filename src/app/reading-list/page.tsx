@@ -45,7 +45,12 @@ export default async function ReadingListPage() {
           {section.subtitle && <p className="metaLine">{section.subtitle}</p>}
           {section.label === "Currently Reading" && <ReadingStack books={stackBooks} />}
           {section.label === "Completed" && <Bookshelf books={shelfBooks} />}
-          <ul className="list">
+          <details className="bookListToggle">
+            <summary>
+              <span className="bookListSign" aria-hidden="true" />
+              List
+            </summary>
+            <ul className="list">
             {section.books.map((book, i) => (
               <li key={`${book.title}-${i}`} className="listItem">
                 <div className="listItemTitle">
@@ -54,7 +59,8 @@ export default async function ReadingListPage() {
                 <p className="metaLine">by {book.author}</p>
               </li>
             ))}
-          </ul>
+            </ul>
+          </details>
         </section>
       ))}
     </>

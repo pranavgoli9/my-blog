@@ -608,3 +608,31 @@ main.container {
     transition: none;
   }
 }
+
+/* Collapsible text list under each reading-list section */
+.bookListToggle > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.bookListToggle > summary::-webkit-details-marker {
+  display: none;
+}
+.bookListToggle > summary:hover {
+  color: var(--text);
+}
+.bookListSign {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.bookListSign::before {
+  content: "[+]";
+}
+.bookListToggle[open] .bookListSign::before {
+  content: "[-]";
+}
