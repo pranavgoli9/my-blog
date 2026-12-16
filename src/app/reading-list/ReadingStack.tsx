@@ -197,8 +197,6 @@ export default function ReadingStack({ books }: { books: ShelfBook[] }) {
   };
 
   const coverH = Math.round(196 * scale);
-  const shownBook = shown ? books[shown.i] : null;
-  const coverW = shownBook ? Math.round(coverH * Math.min(0.8, Math.max(0.55, shownBook.aspect ?? 0.66))) : 0;
 
   if (!n) return null;
 
@@ -253,39 +251,48 @@ export default function ReadingStack({ books }: { books: ShelfBook[] }) {
         })}
       </div>
       <div className="stackDisplay" aria-live="polite">
-        {shownBook ? (
-          <button
-            key={shown!.i}
-            type="button"
-            className={`stackCover${shown!.leaving ? " isLeaving" : ""}`}
-            style={
-              {
-                width: `${coverW}px`,
-                height: `${coverH}px`,
-                "--book-color": shownBook.color ?? PALETTE[hash(shownBook.title) % PALETTE.length],
-                "--book-ink": isLight(shownBook.color ?? "#333333") ? "#1f2937" : "#f8f5ee"
-              } as CSSProperties
-            }
-            aria-label={`${shownBook.title} by ${shownBook.author}. Put it back.`}
-            onPointerDown={(e) => {
-              lastPointer.current = e.pointerType;
-            }}
-            onClick={(e) => {
-              if (e.detail > 0 && lastPointer.current === "mouse") return;
-              pull(null);
-            }}
-          >
-            {shownBook.cover ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={shownBook.cover} alt="" className="bookCoverImg" decoding="sync" />
-            ) : (
-              <span className="stackCoverText">
-                <span className="bookCoverTitle">{shortTitle(shownBook.title)}</span>
-                <span className="bookCoverAuthor">{shownBook.author}</span>
-              </span>
-            )}
-          </button>
-        ) : null}
+        {/* Every cover is rendered (hidden) from the start, so its image is already
+            loaded and painted; pulling a book out only flips which one is visible. */}
+        {books.map((book, i) => {
+          const isShown = shown?.i === i;
+          const color = book.color ?? PALETTE[hash(book.title) % PALETTE.length];
+          const w = Math.round(coverH * Math.min(0.8, Math.max(0.55, book.aspect ?? 0.66)));
+          return (
+            <button
+              key={`${book.title}-${i}`}
+              type="button"
+              className={`stackCover${isShown ? " isShown" : ""}${isShown && shown!.leaving ? " isLeaving" : ""}`}
+              style={
+                {
+                  width: `${w}px`,
+                  height: `${coverH}px`,
+                  "--book-color": color,
+                  "--book-ink": isLight(color) ? "#1f2937" : "#f8f5ee"
+                } as CSSProperties
+              }
+              tabIndex={isShown ? 0 : -1}
+              aria-hidden={isShown ? undefined : true}
+              aria-label={`${book.title} by ${book.author}. Put it back.`}
+              onPointerDown={(e) => {
+                lastPointer.current = e.pointerType;
+              }}
+              onClick={(e) => {
+                if (e.detail > 0 && lastPointer.current === "mouse") return;
+                pull(null);
+              }}
+            >
+              {book.cover ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={book.cover} alt="" className="bookCoverImg" decoding="sync" loading="eager" />
+              ) : (
+                <span className="stackCoverText">
+                  <span className="bookCoverTitle">{shortTitle(book.title)}</span>
+                  <span className="bookCoverAuthor">{book.author}</span>
+                </span>
+              )}
+            </button>
+          );
+        })}
       </div>
     </div>
   );
