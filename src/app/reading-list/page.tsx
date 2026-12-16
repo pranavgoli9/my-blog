@@ -46,9 +46,8 @@ export default async function ReadingListPage() {
           {section.label === "Currently Reading" && <ReadingStack books={stackBooks} />}
           {section.label === "Completed" && <Bookshelf books={shelfBooks} />}
           <details className="bookListToggle">
-            <summary>
+            <summary aria-label={`${section.label} list`}>
               <span className="bookListSign" aria-hidden="true" />
-              List
             </summary>
             <ul className="list">
             {section.books.map((book, i) => (
