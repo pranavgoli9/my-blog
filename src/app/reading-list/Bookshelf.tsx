@@ -16,7 +16,7 @@ export type ShelfBook = {
 };
 
 // Spine width from page count: linear, 16px + 0.065px per page, clamped to 24–64px.
-function spineWidth(pages?: number) {
+export function spineWidth(pages?: number) {
   if (!pages) return 34;
   return Math.round(Math.min(64, Math.max(24, 16 + 0.065 * pages)));
 }
@@ -24,7 +24,7 @@ function spineWidth(pages?: number) {
 const BOOK_H = 176;
 
 // Fallback colours for books without a cover colour.
-const PALETTE = ["#7a2e2e", "#2f4a3a", "#24364f", "#8a6a2f", "#4b3b5c", "#3d5a63", "#a2553a", "#1f2a2e", "#6b6f3a", "#c9b78f", "#5c3a2e", "#9a3b4b"];
+export const PALETTE = ["#7a2e2e", "#2f4a3a", "#24364f", "#8a6a2f", "#4b3b5c", "#3d5a63", "#a2553a", "#1f2a2e", "#6b6f3a", "#c9b78f", "#5c3a2e", "#9a3b4b"];
 
 // The shelf is rendered COPIES times side by side; we keep the view inside the
 // middle copy and silently jump by one copy width when it drifts, so it loops.
@@ -33,7 +33,7 @@ const MID = Math.floor(COPIES / 2);
 const HOVER_DELAY = 130; // ms the pointer must rest on a spine before it pulls out
 const LEAVE_DELAY = 120; // ms grace before a pulled-out book goes back
 
-function hash(str: string) {
+export function hash(str: string) {
   let h = 2166136261;
   for (let i = 0; i < str.length; i++) {
     h ^= str.charCodeAt(i);
@@ -42,7 +42,7 @@ function hash(str: string) {
   return h >>> 0;
 }
 
-function isLight(hex: string) {
+export function isLight(hex: string) {
   const n = parseInt(hex.replace("#", ""), 16);
   const r = (n >> 16) & 255;
   const g = (n >> 8) & 255;
@@ -50,7 +50,7 @@ function isLight(hex: string) {
   return 0.299 * r + 0.587 * g + 0.114 * b > 150;
 }
 
-function shortTitle(title: string) {
+export function shortTitle(title: string) {
   return title.replace(/\s*\(.*?\)\s*/g, " ").trim();
 }
 

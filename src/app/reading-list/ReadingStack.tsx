@@ -1,0 +1,266 @@
+"use client";
+
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { PALETTE, hash, isLight, shortTitle, spineWidth, type ShelfBook } from "./Bookshelf";
+
+// Books lie flat in a pile on the left. Pulling one out slides it off the pile,
+// the books above it drop into the gap, and the book stands up on the right
+// with its cover facing you.
+
+const HOVER_DELAY = 140; // ms the pointer must rest on a book before it's pulled
+const LEAVE_DELAY = 220; // ms grace after the pointer leaves before it goes back
+const SMALL_SCREEN = "(max-width: 520px)";
+
+function useScale() {
+  const [scale, setScale] = useState(1);
+  useEffect(() => {
+    const mq = window.matchMedia(SMALL_SCREEN);
+    const update = () => setScale(mq.matches ? 0.82 : 1);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return scale;
+}
+
+export default function ReadingStack({ books }: { books: ShelfBook[] }) {
+  const n = books.length;
+  const scale = useScale();
+  const [open, setOpen] = useState<number | null>(null);
+  // The cover on the right lingers briefly after its book goes back, so it can fade out.
+  const [shown, setShown] = useState<{ i: number; leaving: boolean } | null>(null);
+
+  const bookEls = useRef<(HTMLButtonElement | null)[]>([]);
+  const prevLayout = useRef<{ y: number[]; open: number | null } | null>(null);
+  const enterTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const leaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // After a book is pulled, the pile moves under a still pointer. Only a real
+  // pointer move (not the pile shifting) may pull the next book.
+  const armedAt = useRef<{ x: number; y: number } | null>(null);
+  const armed = useRef(true);
+  const lastPointer = useRef("");
+
+  const thick = books.map((b) => Math.round(spineWidth(b.pages) * scale));
+  // Each book's height above the shelf: the books below it, minus the one pulled out.
+  const ys = books.map((_, i) => {
+    let y = 0;
+    for (let j = 0; j < i; j++) if (j !== open || i === open) y += thick[j];
+    return y;
+  });
+  const stackH = thick.reduce((a, b) => a + b, 0);
+
+  // Animate every change of position (FLIP): falls get gravity and a small bounce,
+  // rises ease up, the pulled book slides off to the right.
+  useLayoutEffect(() => {
+    const prev = prevLayout.current;
+    prevLayout.current = { y: ys, open };
+    if (!prev || prev.y.length !== ys.length) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    bookEls.current.forEach((el, i) => {
+      if (!el) return;
+      const to = el.style.transform;
+      const wasOut = prev.open === i;
+      const isOut = open === i;
+      if (prev.y[i] === ys[i] && wasOut === isOut) return;
+      const from = getComputedStyle(el).transform;
+      el.getAnimations().forEach((a) => a.cancel());
+      const fromFrame = { transform: from === "none" ? "" : from, opacity: getComputedStyle(el).opacity };
+
+      if (isOut || wasOut) {
+        el.animate([fromFrame, { transform: to, opacity: isOut ? 0 : 1 }], {
+          duration: isOut ? 300 : 380,
+          easing: isOut ? "cubic-bezier(0.4, 0, 1, 1)" : "cubic-bezier(0.2, 0.7, 0.2, 1)"
+        });
+        return;
+      }
+      const falling = ys[i] < prev.y[i];
+      if (!falling) {
+        el.animate([fromFrame, { transform: to }], { duration: 360, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" });
+        return;
+      }
+      // Fall: accelerate down, land with a little tilt, settle.
+      const tilt = (hash(books[i].title) % 2 ? 1 : -1) * 1.6;
+      const at = (dy: number, r: number) => to.replace(/translate\(([^,]+), ([^)]+)\)/, (_m, x, y) => `translate(${x}, calc(${y} - ${dy}px))`) + ` rotate(${r}deg)`;
+      const order = i - (open ?? 0);
+      el.animate(
+        [
+          { ...fromFrame, easing: "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+          { transform: at(0, tilt), offset: 0.5, easing: "cubic-bezier(0.2, 0.6, 0.4, 1)" },
+          { transform: at(3, -tilt * 0.5), offset: 0.68, easing: "cubic-bezier(0.5, 0, 0.6, 1)" },
+          { transform: at(0, tilt * 0.2), offset: 0.84 },
+          { transform: at(0, 0) }
+        ],
+        { duration: 620, delay: 150 + order * 35, fill: "backwards" }
+      );
+    });
+  });
+
+  // Cover on the right follows `open`, with a short fade-out when it goes back.
+  useEffect(() => {
+    if (open !== null) {
+      setShown({ i: open, leaving: false });
+      return;
+    }
+    setShown((s) => (s ? { ...s, leaving: true } : s));
+    const t = setTimeout(() => setShown((s) => (s?.leaving ? null : s)), 260);
+    return () => clearTimeout(t);
+  }, [open]);
+
+  // Taps outside the pile and cover put the book back; so does Escape.
+  useEffect(() => {
+    if (open === null) return;
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") return;
+      const target = e.target as Element | null;
+      if (target?.closest(".stackBook, .stackCover")) return;
+      setOpen(null);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  useEffect(
+    () => () => {
+      [enterTimer, leaveTimer].forEach((t) => t.current && clearTimeout(t.current));
+    },
+    []
+  );
+
+  const pull = (i: number | null, at?: { x: number; y: number }) => {
+    setOpen(i);
+    armed.current = false;
+    armedAt.current = at ?? null;
+  };
+
+  const onBookMove = (i: number, e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    if (!armed.current) {
+      const a = armedAt.current;
+      if (a && Math.hypot(e.clientX - a.x, e.clientY - a.y) < 8) return;
+      armed.current = true;
+    }
+    if (leaveTimer.current) clearTimeout(leaveTimer.current);
+    if (open === i) return;
+    if (enterTimer.current) clearTimeout(enterTimer.current);
+    const at = { x: e.clientX, y: e.clientY };
+    enterTimer.current = setTimeout(() => pull(i, at), HOVER_DELAY);
+  };
+
+  const onLeaveAll = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    if (enterTimer.current) clearTimeout(enterTimer.current);
+    if (leaveTimer.current) clearTimeout(leaveTimer.current);
+    leaveTimer.current = setTimeout(() => pull(null), LEAVE_DELAY);
+  };
+
+  const onEnterAll = (e: React.PointerEvent) => {
+    if (e.pointerType === "mouse" && leaveTimer.current) clearTimeout(leaveTimer.current);
+  };
+
+  const coverH = Math.round(196 * scale);
+  const shownBook = shown ? books[shown.i] : null;
+  const coverW = shownBook ? Math.round(coverH * Math.min(0.8, Math.max(0.55, shownBook.aspect ?? 0.66))) : 0;
+
+  if (!n) return null;
+
+  return (
+    <div
+      className="readingStack"
+      style={{ "--stack-h": `${stackH}px`, "--cover-h": `${coverH}px` } as CSSProperties}
+      onPointerEnter={onEnterAll}
+      onPointerLeave={onLeaveAll}
+    >
+      <div className="stackPile" role="group" aria-label="Books I'm currently reading">
+        {books.map((book, i) => {
+          const color = book.color ?? PALETTE[hash(book.title) % PALETTE.length];
+          const h = hash(book.title);
+          const length = Math.round((178 + (h % 5) * 6) * scale);
+          const jitter = ((h >> 3) % 13) - 6; // books in a pile never line up perfectly
+          const isOut = open === i;
+          return (
+            <button
+              key={`${book.title}-${i}`}
+              ref={(el) => {
+                bookEls.current[i] = el;
+              }}
+              type="button"
+              className={`stackBook${isOut ? " isOut" : ""}`}
+              style={
+                {
+                  "--book-color": color,
+                  "--book-ink": isLight(color) ? "#1f2937" : "#f8f5ee",
+                  width: `${length}px`,
+                  height: `${thick[i]}px`,
+                  zIndex: i + 1,
+                  opacity: isOut ? 0 : 1,
+                  transform: `translate(${jitter + (isOut ? 70 : 0)}px, ${-ys[i]}px)`
+                } as CSSProperties
+              }
+              aria-pressed={isOut}
+              aria-label={`${book.title} by ${book.author}`}
+              onPointerDown={(e) => {
+                lastPointer.current = e.pointerType;
+              }}
+              onPointerMove={(e) => onBookMove(i, e)}
+              onClick={(e) => {
+                // Mouse users already get it on hover; taps and keyboard toggle.
+                if (e.detail > 0 && lastPointer.current === "mouse") return;
+                pull(isOut ? null : i);
+              }}
+            >
+              <span className="stackBookSpine" aria-hidden="true">
+                <span className="stackBookTitle">{shortTitle(book.title)}</span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      <div className="stackDisplay" aria-live="polite">
+        {shownBook ? (
+          <button
+            key={shown!.i}
+            type="button"
+            className={`stackCover${shown!.leaving ? " isLeaving" : ""}`}
+            style={
+              {
+                width: `${coverW}px`,
+                height: `${coverH}px`,
+                "--book-color": shownBook.color ?? PALETTE[hash(shownBook.title) % PALETTE.length],
+                "--book-ink": isLight(shownBook.color ?? "#333333") ? "#1f2937" : "#f8f5ee"
+              } as CSSProperties
+            }
+            aria-label={`${shownBook.title} by ${shownBook.author}. Put it back.`}
+            onPointerDown={(e) => {
+              lastPointer.current = e.pointerType;
+            }}
+            onClick={(e) => {
+              if (e.detail > 0 && lastPointer.current === "mouse") return;
+              pull(null);
+            }}
+          >
+            {shownBook.cover ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={shownBook.cover} alt="" className="bookCoverImg" />
+            ) : (
+              <span className="stackCoverText">
+                <span className="bookCoverTitle">{shortTitle(shownBook.title)}</span>
+                <span className="bookCoverAuthor">{shownBook.author}</span>
+              </span>
+            )}
+          </button>
+        ) : (
+          <p className="stackHint">
+            <span className="stackHintMouse">Hover a book to pull it out</span>
+            <span className="stackHintTouch">Tap a book to pull it out</span>
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}

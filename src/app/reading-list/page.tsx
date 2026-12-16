@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import Bookshelf from "./Bookshelf";
+import ReadingStack from "./ReadingStack";
 import { withCover } from "@/lib/covers";
 export const dynamic = "force-static";
 type Book = {
@@ -28,6 +29,8 @@ export default async function ReadingListPage() {
   const shelfBooks = completed
     ? await Promise.all(completed.books.map(withCover))
     : [];
+  const current = sections.find((s) => s.label === "Currently Reading");
+  const stackBooks = current ? await Promise.all(current.books.map(withCover)) : [];
   return (
     <>
       <header className="listHeader readingPageHeader">
@@ -40,6 +43,7 @@ export default async function ReadingListPage() {
             {section.label} ({section.books.length})
           </h2>
           {section.subtitle && <p className="metaLine">{section.subtitle}</p>}
+          {section.label === "Currently Reading" && <ReadingStack books={stackBooks} />}
           {section.label === "Completed" && <Bookshelf books={shelfBooks} />}
           <ul className="list">
             {section.books.map((book, i) => (
