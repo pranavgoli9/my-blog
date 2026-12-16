@@ -473,8 +473,13 @@ main.container {
   gap: 40px;
   margin: 14px 0 8px;
   padding: 0 8px;
-  min-height: calc(max(var(--stack-h), var(--cover-h)) + 6px);
+  /* only as tall as the pile; grows to fit the cover while a book is pulled out */
+  min-height: calc(var(--stack-h) + 6px);
   border-bottom: 6px solid #d6cdbd;
+  transition: min-height 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.readingStack.isOpen {
+  min-height: calc(max(var(--stack-h), var(--cover-h)) + 6px);
 }
 .stackPile {
   position: relative;
@@ -508,15 +513,11 @@ main.container {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 16px;
+  padding: 0 10px;
   border-radius: 2px;
-  background:
-    linear-gradient(to right, transparent 9px, rgba(255, 255, 255, 0.14) 9px, rgba(255, 255, 255, 0.14) 11px, transparent 11px),
-    linear-gradient(to left, transparent 9px, rgba(255, 255, 255, 0.14) 9px, rgba(255, 255, 255, 0.14) 11px, transparent 11px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.12)),
-    var(--book-color);
+  background: var(--book-color);
   color: var(--book-ink);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08), 0 1px 0 rgba(0, 0, 0, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
   transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 @media (hover: hover) {
@@ -538,13 +539,14 @@ main.container {
   position: relative;
   flex: 1;
   min-width: 0;
-  height: var(--cover-h);
+  align-self: stretch;
   display: flex;
   align-items: flex-end;
 }
 .stackCover {
-  position: relative;
-  flex: none;
+  position: absolute;
+  left: 0;
+  bottom: 0;
   padding: 0;
   border: 0;
   border-radius: 1px 4px 4px 1px;
@@ -586,22 +588,6 @@ main.container {
   height: 100%;
   padding: 16px 12px;
 }
-.stackHint {
-  margin: 0 0 10px;
-  font-size: 0.85rem;
-  color: var(--faint);
-}
-.stackHintTouch {
-  display: none;
-}
-@media (hover: none) {
-  .stackHintMouse {
-    display: none;
-  }
-  .stackHintTouch {
-    display: inline;
-  }
-}
 @media (max-width: 520px) {
   .readingStack {
     gap: 20px;
@@ -610,16 +596,15 @@ main.container {
   .stackPile {
     width: 190px;
   }
-  .stackBookSpine {
-    padding: 0 12px;
-  }
   .stackBookTitle {
     font-size: 10px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .readingStack,
   .stackCover,
   .stackCover.isLeaving {
     animation: none;
+    transition: none;
   }
 }

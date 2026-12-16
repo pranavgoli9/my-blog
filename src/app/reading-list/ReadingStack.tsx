@@ -9,6 +9,7 @@ import { PALETTE, hash, isLight, shortTitle, spineWidth, type ShelfBook } from "
 
 const HOVER_DELAY = 140; // ms the pointer must rest on a book before it's pulled
 const LEAVE_DELAY = 220; // ms grace after the pointer leaves before it goes back
+const BOOK_LEN = 176; // same as a spine's height on the Completed shelf
 const SMALL_SCREEN = "(max-width: 520px)";
 
 function useScale() {
@@ -171,7 +172,7 @@ export default function ReadingStack({ books }: { books: ShelfBook[] }) {
 
   return (
     <div
-      className="readingStack"
+      className={`readingStack${open !== null ? " isOpen" : ""}`}
       style={{ "--stack-h": `${stackH}px`, "--cover-h": `${coverH}px` } as CSSProperties}
       onPointerEnter={onEnterAll}
       onPointerLeave={onLeaveAll}
@@ -179,9 +180,7 @@ export default function ReadingStack({ books }: { books: ShelfBook[] }) {
       <div className="stackPile" role="group" aria-label="Books I'm currently reading">
         {books.map((book, i) => {
           const color = book.color ?? PALETTE[hash(book.title) % PALETTE.length];
-          const h = hash(book.title);
-          const length = Math.round((178 + (h % 5) * 6) * scale);
-          const jitter = ((h >> 3) % 13) - 6; // books in a pile never line up perfectly
+          const length = Math.round(BOOK_LEN * scale);
           const isOut = open === i;
           return (
             <button
@@ -199,7 +198,7 @@ export default function ReadingStack({ books }: { books: ShelfBook[] }) {
                   height: `${thick[i]}px`,
                   zIndex: i + 1,
                   opacity: isOut ? 0 : 1,
-                  transform: `translate(${jitter + (isOut ? 70 : 0)}px, ${-ys[i]}px)`
+                  transform: `translate(${isOut ? 70 : 0}px, ${-ys[i]}px)`
                 } as CSSProperties
               }
               aria-pressed={isOut}
@@ -254,12 +253,7 @@ export default function ReadingStack({ books }: { books: ShelfBook[] }) {
               </span>
             )}
           </button>
-        ) : (
-          <p className="stackHint">
-            <span className="stackHintMouse">Hover a book to pull it out</span>
-            <span className="stackHintTouch">Tap a book to pull it out</span>
-          </p>
-        )}
+        ) : null}
       </div>
     </div>
   );
