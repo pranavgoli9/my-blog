@@ -31,6 +31,20 @@ export default function ReadingStack({ books }: { books: ShelfBook[] }) {
   // The cover on the right lingers briefly after its book goes back, so it can fade out.
   const [shown, setShown] = useState<{ i: number; leaving: boolean } | null>(null);
 
+  // Load and decode every cover up front (same as the bookshelf), and keep the
+  // decoded images referenced so a pulled-out book never waits on its image.
+  const decoded = useRef<HTMLImageElement[]>([]);
+  useEffect(() => {
+    decoded.current = books
+      .filter((b) => b.cover)
+      .map((b) => {
+        const img = new Image();
+        img.src = b.cover!;
+        img.decode().catch(() => {});
+        return img;
+      });
+  }, [books]);
+
   const bookEls = useRef<(HTMLButtonElement | null)[]>([]);
   const prevLayout = useRef<{ y: number[]; open: number | null } | null>(null);
   const enterTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -263,7 +277,7 @@ export default function ReadingStack({ books }: { books: ShelfBook[] }) {
           >
             {shownBook.cover ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={shownBook.cover} alt="" className="bookCoverImg" />
+              <img src={shownBook.cover} alt="" className="bookCoverImg" decoding="sync" />
             ) : (
               <span className="stackCoverText">
                 <span className="bookCoverTitle">{shortTitle(shownBook.title)}</span>
