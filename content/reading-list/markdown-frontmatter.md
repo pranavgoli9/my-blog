@@ -12,6 +12,11 @@ sections:
         author: Peter Thiel and Blake Masters
         cover: /covers/zero-to-one.jpg
         pages: 224
+      - title: Frankenstein
+        author: Mary Shelley
+        cover: /covers/frankenstein.jpg
+        color: "#111111"
+        pages: 352
   - label: Completed
     subtitle: Since 2024, roughly in order
     books:
