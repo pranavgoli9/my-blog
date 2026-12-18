@@ -8,10 +8,6 @@ sections:
         author: Michael Mauboussin and Alfred Rappaport
         cover: /covers/expectations-investing.jpg
         pages: 272
-      - title: Zero to One
-        author: Peter Thiel and Blake Masters
-        cover: /covers/zero-to-one.jpg
-        pages: 224
       - title: Frankenstein
         author: Mary Shelley
         cover: /covers/frankenstein.jpg
@@ -100,6 +96,10 @@ sections:
         author: J.D. Salinger
         cover: /covers/the-catcher-in-the-rye.jpg
         pages: 230
+      - title: Zero to One
+        author: Peter Thiel and Blake Masters
+        cover: /covers/zero-to-one.jpg
+        pages: 224
   - label: Want to Read
     subtitle: On my list
     books:
