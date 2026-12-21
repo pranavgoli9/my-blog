@@ -19,6 +19,9 @@ const mainFont = Albert_Sans({
   variable: "--font-main"
 });
 
+// TEMPORARY transition preview: ?transition=fade|rise|slow|none (remembered). Remove once picked.
+const transitionPreviewScript = `try{var t=new URLSearchParams(location.search).get("transition");if(t)localStorage.setItem("transitionPreview",t);t=localStorage.getItem("transitionPreview");if(t)document.documentElement.setAttribute("data-transition",t)}catch(e){}`;
+
 export const metadata: Metadata = {
   title: "Pranav Goli",
   description: "Writing and reading notes."
@@ -26,7 +29,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${plexSans.variable} ${mainFont.variable}`}>
+    <html lang="en" className={`${plexSans.variable} ${mainFont.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: transitionPreviewScript }} />
+      </head>
       <body>
         <SideNav />
 

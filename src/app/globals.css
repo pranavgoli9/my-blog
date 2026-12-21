@@ -84,7 +84,8 @@ b {
   color: var(--muted);
 }
 .bio {
-  padding: 8px 0 22px;
+  margin: 6px 0 0;
+  padding: 0 0 22px;
   color: var(--muted);
   font-size: 15px;
 }
@@ -209,7 +210,8 @@ b {
 }
 
 .readingPageHeader h1 {
-  font-size: 36px;
+  font-size: 48px;
+  letter-spacing: -0.02em;
   line-height: 1.2;
   margin-bottom: 0;
 }
@@ -770,5 +772,48 @@ main.container {
   .aboutPanel,
   .aboutPanelInner {
     transition: none;
+  }
+}
+
+/* Page transition: each page (and the side nav) eases in on navigation.
+   TEMPORARY: ?transition=fade | rise | slow | none picks a style for comparing (see layout). */
+@keyframes pageRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pageFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.pageEnter,
+.sideNav {
+  animation: pageRise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+html[data-transition="fade"] .pageEnter,
+html[data-transition="fade"] .sideNav {
+  animation: pageFade 0.35s ease both;
+}
+html[data-transition="slow"] .pageEnter,
+html[data-transition="slow"] .sideNav {
+  animation: pageFade 0.8s ease both;
+}
+html[data-transition="none"] .pageEnter,
+html[data-transition="none"] .sideNav {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pageEnter,
+  .sideNav {
+    animation: none;
   }
 }
