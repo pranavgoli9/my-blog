@@ -267,10 +267,6 @@ main.container {
 }
 
 /* Footer */
-.siteFooter {
-  margin-top: 2rem;
-  padding: 0 0 2.5rem;
-}
 
 .socialLinks {
   display: flex;
@@ -632,8 +628,7 @@ main.container {
 }
 
 /* Home page: a centred minimal menu */
-.home,
-.homeFooter {
+.home {
   font-weight: 300;
 }
 .home {
@@ -720,9 +715,9 @@ main.container {
   letter-spacing: -0.01em;
   line-height: 1.3;
 }
-.homeFooter {
+.siteFooter {
+  margin-top: 2rem;
   padding: 0 28px 24px;
-  margin-top: 0;
 }
 
 /* Top-left navigation on every other page */

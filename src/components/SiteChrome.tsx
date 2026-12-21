@@ -36,12 +36,10 @@ export function SideNav() {
   );
 }
 
+/** X and LinkedIn links, bottom-left on every page. */
 export function SiteFooter() {
-  const pathname = usePathname();
-  const isHome = pathname === "/";
-
   return (
-    <footer className={isHome ? "siteFooter homeFooter" : "container siteFooter"}>
+    <footer className="siteFooter">
       <div className="socialLinks">
         <a href="https://x.com/pranavgoli1000" target="_blank" rel="noopener noreferrer">
           X
