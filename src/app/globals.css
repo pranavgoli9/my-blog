@@ -257,6 +257,7 @@ b {
 /* Push footer to the bottom of the screen on short pages */
 body {
   min-height: 100vh;
+  min-height: 100dvh; /* mobile: the visible height, excluding browser toolbars */
   display: flex;
   flex-direction: column;
 }
@@ -631,8 +632,21 @@ main.container {
 .home {
   font-weight: 300;
 }
+/* The home menu fills the space between the top and the footer, so it sits centered
+   and the footer is visible without scrolling. */
+main.container:has(.home),
+.pageEnter:has(.home) {
+  display: flex;
+  flex-direction: column;
+}
+.pageEnter:has(.home) {
+  flex: 1;
+}
+main.container:has(.home) {
+  padding-top: 0;
+}
 .home {
-  min-height: calc(100vh - 140px);
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
