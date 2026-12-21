@@ -121,6 +121,10 @@ sections:
         author: Frank Brady
       - title: Superforecasting
         author: Dan Gardner and Philip E. Tetlock
+      - title: Super/System
+        author: Doyle Brunson
+      - title: Life of Pi
+        author: Yann Martel
 
   - label: Other Readings
     subtitle: Some essays and long-form writing I've enjoyed

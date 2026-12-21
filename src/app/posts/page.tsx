@@ -20,13 +20,14 @@ export default function PostsPage() {
   return (
     <>
       <header className="listHeader readingPageHeader">
-        <h1>Random Thoughts</h1>
+        <h1>Writing</h1>
+        <p className="bio">A few thoughts and essays I&apos;ve written down.</p>
       </header>
-      <ul className="list postList">
+      <ul className="list">
         {posts.map((p) => {
           const dateStr = safeDate(p.date);
           return (
-            <li key={p.slug} className="listItem postItem">
+            <li key={p.slug} className="listItem">
               <div className="listItemTitle">
                 <h2>
                   <Link href={`/posts/${p.slug}`}>{p.title}</Link>
