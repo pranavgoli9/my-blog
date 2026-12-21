@@ -17,7 +17,7 @@ body {
   margin: 0;
 }
 body {
-  font-family: var(--font-inner), ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-main), ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   background: var(--bg);
@@ -75,7 +75,7 @@ b {
 .listHeader h1 {
   margin: 0 0 10px;
   font-size: 16px;
-  font-weight: 300;
+  font-weight: 500;
   color: var(--text);
   letter-spacing: 0;
 }
@@ -114,7 +114,7 @@ b {
 .listItemTitle h2 {
   margin: 0;
   font-size: 18px;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: -0.01em;
 }
 .date {
@@ -158,7 +158,7 @@ b {
 }
 .prose h1 {
   margin: 0 0 10px;
-  font-weight: 300;
+  font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
@@ -237,7 +237,7 @@ b {
 }
 .section .listItemTitle h2 {
   font-size: 15px;
-  font-weight: 400;
+  font-weight: 500;
 }
 .readingPageHeader + .section {
   padding-top: 0;
@@ -632,12 +632,7 @@ main.container {
 /* Home page: a centred minimal menu */
 .home,
 .homeFooter {
-  font-family: var(--font-main), ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   font-weight: 300;
-}
-html.allAlbert .home,
-html.allAlbert .homeFooter {
-  font-family: var(--font-inner), ui-sans-serif, system-ui, sans-serif;
 }
 .home {
   min-height: calc(100vh - 140px);
@@ -741,7 +736,7 @@ html.allAlbert .homeFooter {
   margin-bottom: 4px;
   color: var(--text);
   font-size: 17px;
-  font-weight: 400;
+  font-weight: 500;
 }
 .sideNavLink {
   color: var(--faint);
