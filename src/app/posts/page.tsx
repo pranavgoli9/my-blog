@@ -20,7 +20,7 @@ export default function PostsPage() {
   return (
     <>
       <header className="listHeader readingPageHeader">
-        <h1>Random Thoughts</h1>
+        <h1>Thoughts</h1>
       </header>
       <ul className="list">
         {posts.map((p) => {
