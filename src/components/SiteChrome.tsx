@@ -17,7 +17,7 @@ export function SideNav() {
   return (
     <nav className="sideNav" aria-label="Primary">
       <Link className="sideNavTitle" href="/">
-        Navigation
+        Pranav Goli
       </Link>
       {NAV_LINKS.map(({ href, label }) => {
         const active = pathname === href || pathname.startsWith(`${href}/`);
