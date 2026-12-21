@@ -6,10 +6,9 @@ export default function HomePage() {
     <div className="home">
       <AboutToggle>
         <p>
-          I study Economics and CS at Penn and am interested in public markets. After graduation, I'm joining
-          Evercore's M&A team in New York. I enjoy reading, watching soccer, and playing poker and chess. Here,
-          you'll find some of my thoughts, pitches, and other writing. Please reach out with any comments: I
-          welcome feedback and discussion!
+          I study economics and computer science at Penn. After graduation, I'm joining Evercore's M&A team in New
+          York. I enjoy reading, playing video games, watching Tottenham Hotspur, and playing poker. I welcome any
+          feedback and discussion: reach out at <a href="mailto:pgoli@sas.upenn.edu">pgoli@sas.upenn.edu</a>.
         </p>
       </AboutToggle>
 

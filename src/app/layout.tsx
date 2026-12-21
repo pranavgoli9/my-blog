@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans, Inter } from "next/font/google";
+import { DM_Sans, IBM_Plex_Sans } from "next/font/google";
 import { SideNav, SiteFooter } from "@/components/SiteChrome";
 import "./globals.css";
 
@@ -12,7 +12,7 @@ const plexSans = IBM_Plex_Sans({
 });
 
 // Site-wide font: thin and simple, close to Apple's SF Pro.
-const mainFont = Inter({
+const mainFont = DM_Sans({
   subsets: ["latin"],
   weight: ["200", "300", "400", "500"],
   display: "swap",

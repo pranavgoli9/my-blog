@@ -695,6 +695,11 @@ main.container {
   color: var(--muted);
   font-size: 16px;
   line-height: 1.7;
+  text-align: justify;
+  text-align-last: center;
+}
+.aboutPanelInner a {
+  color: var(--text);
 }
 .homeMenu {
   display: flex;
