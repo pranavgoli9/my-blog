@@ -725,7 +725,7 @@ main.container {
 }
 .sideNavTitle {
   margin-bottom: 4px;
-  color: var(--faint);
+  color: var(--text);
   font-size: 17px;
   font-weight: 400;
 }
@@ -733,9 +733,6 @@ main.container {
   color: var(--faint);
   transition: transform 0.12s ease;
   width: fit-content;
-}
-.sideNavTitle:hover {
-  color: var(--text);
 }
 .sideNavLink:hover,
 .sideNavLink[aria-current="page"] {
