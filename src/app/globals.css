@@ -17,8 +17,8 @@ body {
   margin: 0;
 }
 body {
-  font-family: var(--font-main), ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-  font-weight: 300;
+  font-family: var(--font-inner), ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
   background: var(--bg);
   color: var(--text);
@@ -630,6 +630,15 @@ main.container {
 }
 
 /* Home page: a centred minimal menu */
+.home,
+.homeFooter {
+  font-family: var(--font-main), ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 300;
+}
+html.allAlbert .home,
+html.allAlbert .homeFooter {
+  font-family: var(--font-inner), ui-sans-serif, system-ui, sans-serif;
+}
 .home {
   min-height: calc(100vh - 140px);
   display: flex;
