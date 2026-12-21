@@ -35,7 +35,7 @@ export default async function ReadingListPage() {
     <>
       <header className="listHeader readingPageHeader">
         <h1>Reading List</h1>
-        <p className="bio">Some books I've recently read, and the ones I currently plan on reading</p>
+        <p className="bio">Books I [have/will] read</p>
       </header>
       {sections.map((section) => (
         <section key={section.label} className="section">
