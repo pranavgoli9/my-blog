@@ -127,6 +127,8 @@ sections:
         author: Yann Martel
       - title: Don Quixote
         author: Miguel de Cervantes
+      - title: Market Wizards
+        author: Jack Schwager
 
   - label: Other Readings
     subtitle: Some essays and long-form writing I've enjoyed
