@@ -125,6 +125,8 @@ sections:
         author: Doyle Brunson
       - title: Life of Pi
         author: Yann Martel
+      - title: Don Quixote
+        author: Miguel de Cervantes
 
   - label: Other Readings
     subtitle: Some essays and long-form writing I've enjoyed
