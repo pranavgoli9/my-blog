@@ -130,7 +130,7 @@ sections:
       - title: Market Wizards
         author: Jack Schwager
       - title: Bhagavad Gita
-        author: ""
+        author: Vyasa, translated by Eknath Easwaran
 
   - label: Other Readings
     subtitle: Some essays and long-form writing I've enjoyed
