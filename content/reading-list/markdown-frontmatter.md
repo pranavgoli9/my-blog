@@ -129,6 +129,8 @@ sections:
         author: Miguel de Cervantes
       - title: Market Wizards
         author: Jack Schwager
+      - title: Bhagavad Gita
+        author: ""
 
   - label: Other Readings
     subtitle: Some essays and long-form writing I've enjoyed
