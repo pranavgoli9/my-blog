@@ -131,6 +131,8 @@ sections:
         author: Jack Schwager
       - title: Bhagavad Gita
         author: Vyasa, translated by Eknath Easwaran
+      - title: The Three Musketeers
+        author: Alexandre Dumas
 
   - label: Other Readings
     subtitle: Some essays and long-form writing I've enjoyed
