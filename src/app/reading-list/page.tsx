@@ -51,7 +51,7 @@ export default async function ReadingListPage() {
                 <div className="listItemTitle">
                   <h2>{book.title}</h2>
                 </div>
-                {book.author && <p className="metaLine">by {book.author}</p>}
+                <p className="metaLine">by {book.author}</p>
               </li>
             ))}
           </ul>
