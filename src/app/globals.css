@@ -215,6 +215,10 @@ b {
   line-height: 1.2;
   margin-bottom: 0;
 }
+/* no subtitle: keep the gap it left before the content */
+.readingPageHeader h1:last-child {
+  margin-bottom: 22px;
+}
 
 .readingPageHeader + .list {
   margin-top: 10px;
