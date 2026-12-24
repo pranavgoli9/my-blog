@@ -21,7 +21,6 @@ export default function PostsPage() {
     <>
       <header className="listHeader readingPageHeader">
         <h1>Writing</h1>
-        <p className="bio">A few thoughts and essays I&apos;ve written down.</p>
       </header>
       <ul className="list">
         {posts.map((p) => {
