@@ -6,7 +6,7 @@ export default function HomePage() {
     <div className="home">
       <AboutToggle>
         <p>
-          I study economics and computer science at Penn. After graduation, I'm joining Evercore's M&A team in New
+          I study economics (major) and computer science (minor) at Penn. After graduation, I'm joining Evercore's M&A team in New
           York. I enjoy reading, playing video games &amp; poker, watching Tottenham Hotspur, and trying new
           restaurants. I welcome any feedback and discussion: reach out at{" "}
           <a href="mailto:pgoli@sas.upenn.edu">pgoli@sas.upenn.edu</a>.
