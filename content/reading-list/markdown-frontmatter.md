@@ -103,8 +103,6 @@ sections:
   - label: Want to Read
     subtitle: On my list
     books:
-      - title: War and Peace
-        author: Leo Tolstoy
       - title: Chip War
         author: Chris Miller
       - title: SPQR
