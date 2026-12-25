@@ -136,6 +136,9 @@ sections:
         author: Vyasa, translated by Eknath Easwaran
       - title: The Three Musketeers
         author: Alexandre Dumas
+      - title: Industrial Society and Its Future
+        author: Ted Kaczynski
+        pages: 150
 
   - label: Other Readings
     subtitle: Some essays and long-form writing I've enjoyed
