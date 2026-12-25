@@ -109,7 +109,7 @@ sections:
         color: "#111111"
         pages: 352
         recommended: true
-  - label: Want to Read
+  - label: Up Next
     subtitle: On my list
     books:
       - title: Chip War
