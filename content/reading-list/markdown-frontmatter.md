@@ -8,11 +8,6 @@ sections:
         author: Michael Mauboussin and Alfred Rappaport
         cover: /covers/expectations-investing.jpg
         pages: 272
-      - title: Frankenstein
-        author: Mary Shelley
-        cover: /covers/frankenstein.jpg
-        color: "#111111"
-        pages: 352
   - label: Completed
     subtitle: Since 2024, roughly in order
     footnote: Books I thoroughly enjoyed and would recommend
@@ -57,6 +52,7 @@ sections:
         author: Albert Camus
         cover: /covers/the-stranger.jpg
         pages: 144
+        recommended: true
       - title: The Little Book That Still Beats the Market
         author: Joel Greenblatt
         cover: /covers/little-book-still-beats-market.jpg
@@ -78,6 +74,7 @@ sections:
         author: Lawrence Cunningham
         cover: /covers/quality-investing.jpg
         pages: 192
+        recommended: true
       - title: The Platform Delusion
         author: Jonathan Knee
         cover: /covers/the-platform-delusion.jpg
@@ -102,6 +99,12 @@ sections:
         author: Peter Thiel and Blake Masters
         cover: /covers/zero-to-one.jpg
         pages: 224
+      - title: Frankenstein
+        author: Mary Shelley
+        cover: /covers/frankenstein.jpg
+        color: "#111111"
+        pages: 352
+        recommended: true
   - label: Want to Read
     subtitle: On my list
     books:
