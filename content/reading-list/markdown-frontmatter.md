@@ -28,6 +28,10 @@ sections:
         author: Laia Jufresa
         cover: /covers/umami.jpg
         pages: 240
+      - title: Hind Swaraj (or Indian Home Rule)
+        author: Mahatma Gandhi
+        cover: /covers/hind-swaraj.jpg
+        pages: 96
       - title: One Up On Wall Street
         author: Peter Lynch
         cover: /covers/one-up-on-wall-street.jpg
