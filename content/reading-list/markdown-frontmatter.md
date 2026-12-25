@@ -57,8 +57,8 @@ sections:
         author: Joel Greenblatt
         cover: /covers/little-book-still-beats-market.jpg
         pages: 208
-      - title: The Count of Monte Cristo (Penguin Classics translation)
-        author: Alexandre Dumas
+      - title: The Count of Monte Cristo
+        author: Alexandre Dumas (Penguin Classics translation)
         cover: /covers/count-of-monte-cristo.jpg
         pages: 1312
         recommended: true
