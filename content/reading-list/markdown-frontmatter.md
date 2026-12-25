@@ -134,8 +134,8 @@ sections:
         author: Yann Martel
       - title: Don Quixote
         author: Miguel de Cervantes
-      - title: Market Wizards
-        author: Jack Schwager
+      - title: Elon Musk
+        author: Walter Isaacson
       - title: Bhagavad Gita
         author: Vyasa, translated by Eknath Easwaran
       - title: The Three Musketeers
