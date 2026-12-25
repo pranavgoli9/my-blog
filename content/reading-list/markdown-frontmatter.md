@@ -28,7 +28,7 @@ sections:
         author: Laia Jufresa
         cover: /covers/umami.jpg
         pages: 240
-      - title: Hind Swaraj (or Indian Home Rule)
+      - title: Hind Swaraj
         author: Mahatma Gandhi
         cover: /covers/hind-swaraj.jpg
         pages: 96
