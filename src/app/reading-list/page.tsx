@@ -11,10 +11,12 @@ type Book = {
   cover?: string;
   color?: string;
   pages?: number;
+  recommended?: boolean;
 };
 type Section = {
   label: string;
   subtitle?: string;
+  footnote?: string;
   books: Book[];
 };
 function getReadingList() {
@@ -48,12 +50,20 @@ export default async function ReadingListPage() {
             {section.books.map((book, i) => (
               <li key={`${book.title}-${i}`} className="listItem">
                 <div className="listItemTitle">
-                  <h2>{book.title}</h2>
+                  <h2>
+                    {book.title}
+                    {book.recommended && (
+                      <span className="recommendedMark" role="img" aria-label=" (recommended)">
+                        §
+                      </span>
+                    )}
+                  </h2>
                 </div>
                 <p className="metaLine">by {book.author}</p>
               </li>
             ))}
           </ul>
+          {section.footnote && <p className="readingFootnote">§ {section.footnote}</p>}
         </section>
       ))}
     </>

@@ -237,6 +237,27 @@ b {
   font-style: italic;
   color: var(--muted);
 }
+/* § after a recommended title, explained by the footnote below the list */
+.recommendedMark {
+  margin-left: 2px;
+  font-size: 0.75em;
+  line-height: 0;
+  vertical-align: 0.35em;
+}
+.readingFootnote {
+  margin: 18px 0 0;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--muted);
+}
+/* the short rule books set above footnotes */
+.readingFootnote::before {
+  content: "";
+  display: block;
+  width: 72px;
+  margin-bottom: 8px;
+  border-top: 1px solid var(--rule);
+}
 
 .section .list {
   gap: 10px;

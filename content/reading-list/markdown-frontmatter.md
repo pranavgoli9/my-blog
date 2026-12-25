@@ -15,6 +15,7 @@ sections:
         pages: 352
   - label: Completed
     subtitle: Since 2024, roughly in order
+    footnote: Books I thoroughly enjoyed and would recommend
     books:
       - title: The Little Book of Common Sense Investing
         author: John Bogle
@@ -64,6 +65,7 @@ sections:
         author: Alexandre Dumas
         cover: /covers/count-of-monte-cristo.jpg
         pages: 1312
+        recommended: true
       - title: Competition Demystified
         author: Bruce Greenwald
         cover: /covers/competition-demystified.jpg
