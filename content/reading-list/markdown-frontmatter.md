@@ -10,7 +10,7 @@ sections:
         pages: 272
   - label: Completed
     subtitle: Since 2024, roughly in order
-    footnote: "Books I thoroughly enjoyed and would recommend. Other books I've read in high school and would recommend include 1984, The Great Gatsby, and All Quiet on the Western Front."
+    footnote: "Books I thoroughly enjoyed and would recommend. Of the books I've read in high school, I also recommend 1984, The Great Gatsby, and All Quiet on the Western Front."
     books:
       - title: The Little Book of Common Sense Investing
         author: John Bogle
