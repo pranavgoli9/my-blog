@@ -16,7 +16,7 @@ type Book = {
 type Section = {
   label: string;
   subtitle?: string;
-  note?: string;
+  footnote?: string;
   books: Book[];
 };
 function getReadingList() {
@@ -44,7 +44,6 @@ export default async function ReadingListPage() {
             {section.label} ({section.books.length})
           </h2>
           {section.subtitle && <p className="metaLine">{section.subtitle}</p>}
-          {section.note && <p className="readingNote">{section.note}</p>}
           {section.label === "Currently Reading" && <ReadingStack books={stackBooks} />}
           {section.label === "Completed" && <Bookshelf books={shelfBooks} />}
           <ul className="list">
@@ -54,8 +53,8 @@ export default async function ReadingListPage() {
                   <h2>
                     {book.title}
                     {book.recommended && (
-                      <span role="img" aria-label=" (recommended)">
-                        *
+                      <span className="recommendedMark" role="img" aria-label=" (recommended)">
+                        §
                       </span>
                     )}
                   </h2>
@@ -64,6 +63,7 @@ export default async function ReadingListPage() {
               </li>
             ))}
           </ul>
+          {section.footnote && <p className="readingFootnote">§ {section.footnote}</p>}
         </section>
       ))}
     </>

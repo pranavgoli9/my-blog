@@ -15,7 +15,7 @@ sections:
         pages: 352
   - label: Completed
     subtitle: Since 2024, roughly in order
-    note: "* Thoroughly enjoyed and recommended"
+    footnote: Books I thoroughly enjoyed and would recommend
     books:
       - title: The Little Book of Common Sense Investing
         author: John Bogle

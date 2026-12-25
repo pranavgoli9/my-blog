@@ -237,12 +237,26 @@ b {
   font-style: italic;
   color: var(--muted);
 }
-/* footnote-style key under the subtitle */
-.readingNote {
-  margin: 2px 0 0;
+/* § after a recommended title, explained by the footnote below the list */
+.recommendedMark {
+  margin-left: 2px;
+  font-size: 0.75em;
+  line-height: 0;
+  vertical-align: 0.35em;
+}
+.readingFootnote {
+  margin: 18px 0 0;
   font-size: 12px;
   font-style: italic;
   color: var(--muted);
+}
+/* the short rule books set above footnotes */
+.readingFootnote::before {
+  content: "";
+  display: block;
+  width: 72px;
+  margin-bottom: 8px;
+  border-top: 1px solid var(--rule);
 }
 
 .section .list {
@@ -304,8 +318,7 @@ main.container {
   position: relative;
   margin: 0 0 8px;
 }
-.readingSectionLabel + p + .shelf,
-.readingNote + .shelf {
+.readingSectionLabel + p + .shelf {
   /* the scroller's top padding is headroom for pulled-out books; tuck it under the subtitle */
   margin-top: -12px;
 }
