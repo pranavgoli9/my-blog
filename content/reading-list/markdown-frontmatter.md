@@ -14,7 +14,8 @@ sections:
         color: "#111111"
         pages: 352
   - label: Completed
-    subtitle: "Since 2024, roughly in order. * means thoroughly enjoyed and would recommend."
+    subtitle: Since 2024, roughly in order
+    note: "* Thoroughly enjoyed and recommended"
     books:
       - title: The Little Book of Common Sense Investing
         author: John Bogle

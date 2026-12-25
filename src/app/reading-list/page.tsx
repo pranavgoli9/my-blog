@@ -16,6 +16,7 @@ type Book = {
 type Section = {
   label: string;
   subtitle?: string;
+  note?: string;
   books: Book[];
 };
 function getReadingList() {
@@ -43,6 +44,7 @@ export default async function ReadingListPage() {
             {section.label} ({section.books.length})
           </h2>
           {section.subtitle && <p className="metaLine">{section.subtitle}</p>}
+          {section.note && <p className="readingNote">{section.note}</p>}
           {section.label === "Currently Reading" && <ReadingStack books={stackBooks} />}
           {section.label === "Completed" && <Bookshelf books={shelfBooks} />}
           <ul className="list">

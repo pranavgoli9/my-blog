@@ -237,6 +237,13 @@ b {
   font-style: italic;
   color: var(--muted);
 }
+/* footnote-style key under the subtitle */
+.readingNote {
+  margin: 2px 0 0;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--muted);
+}
 
 .section .list {
   gap: 10px;
@@ -297,7 +304,8 @@ main.container {
   position: relative;
   margin: 0 0 8px;
 }
-.readingSectionLabel + p + .shelf {
+.readingSectionLabel + p + .shelf,
+.readingNote + .shelf {
   /* the scroller's top padding is headroom for pulled-out books; tuck it under the subtitle */
   margin-top: -12px;
 }
