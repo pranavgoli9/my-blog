@@ -128,10 +128,6 @@ sections:
         author: Frank Brady
       - title: Superforecasting
         author: Dan Gardner and Philip E. Tetlock
-      - title: Super/System
-        author: Doyle Brunson
-      - title: Life of Pi
-        author: Yann Martel
       - title: Don Quixote
         author: Miguel de Cervantes
       - title: Elon Musk
