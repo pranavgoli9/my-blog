@@ -136,13 +136,15 @@ sections:
         author: Miguel de Cervantes
       - title: Elon Musk
         author: Walter Isaacson
-      - title: Bhagavad Gita
-        author: Vyasa, translated by Eknath Easwaran
+      - title: The Bhagwat Gita
+        author: Vyasa, translated by R.R. Varma
       - title: The Three Musketeers
         author: Alexandre Dumas
       - title: Industrial Society and Its Future
         author: Ted Kaczynski
         pages: 150
+      - title: The Gospel of Buddha
+        author: Paul Carus
 
   - label: Other Readings
     subtitle: Some essays and long-form writing I've enjoyed
