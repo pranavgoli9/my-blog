@@ -8,6 +8,10 @@ sections:
         author: Michael Mauboussin and Alfred Rappaport
         cover: /covers/expectations-investing.jpg
         pages: 272
+      - title: The Bhagwat Gita
+        author: Vyasa, translated by R.R. Varma
+        cover: /covers/the-bhagwat-gita.jpg
+        pages: 404
   - label: Completed
     subtitle: Since 2024, roughly in order
     footnote: "Books I thoroughly enjoyed and would recommend. Of the books I read in high school, I also recommend 1984, The Great Gatsby, and All Quiet on the Western Front."
@@ -132,8 +136,6 @@ sections:
         author: Miguel de Cervantes
       - title: Elon Musk
         author: Walter Isaacson
-      - title: The Bhagwat Gita
-        author: Vyasa, translated by R.R. Varma
       - title: The Three Musketeers
         author: Alexandre Dumas
       - title: Industrial Society and Its Future
