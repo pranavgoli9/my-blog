@@ -143,6 +143,8 @@ sections:
         pages: 150
       - title: The Gospel of Buddha
         author: Paul Carus
+      - title: Vaguely Human Figures
+        author: Jina Jeon
 
   - label: Other Readings
     subtitle: Some essays and long-form writing I've enjoyed
